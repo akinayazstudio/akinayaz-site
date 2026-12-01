@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spor Salonu · 3D Sunum | Akın Ayaz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;1,6..72,300&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#111;--mute:#8b8b8b;--line:#e7e7e7;--soft:#f4f4f3;--serif:"Newsreader",Georgia,serif;--sans:"Inter",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:300 15px/1.6 var(--sans);-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,3vw,40px);border-bottom:1px solid var(--line)}
+.logo{font:400 15px var(--sans);letter-spacing:.02em}
+.crumb{color:var(--mute);font-size:13px}
+main{flex:1;width:min(1080px,100% - 40px);margin:0 auto;padding:72px 0 48px}
+h1{font:300 clamp(44px,7vw,80px)/1 var(--serif);margin:0 0 14px;letter-spacing:-.01em}
+.lead{color:var(--mute);max-width:56ch;margin:0 0 48px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+a.card{display:block;background:var(--bg);padding:34px 30px 28px;transition:background .2s}
+a.card:hover,a.card:focus-visible{background:var(--soft);outline:none}
+.k{font-size:12px;color:var(--mute);letter-spacing:.14em;text-transform:uppercase}
+.card h2{font:300 italic 44px/1 var(--serif);margin:10px 0 12px}
+.card p{margin:0 0 22px;color:var(--mute)}
+.go{font-weight:400;border-bottom:1px solid var(--ink);padding-bottom:2px}
+.how{margin-top:32px;color:var(--mute);font-size:13px}
+footer{padding:22px clamp(18px,3vw,40px);color:var(--mute);font-size:12px;border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header><a class="logo" href="/">Akın Ayaz</a><span class="crumb">Projeler / Spor Salonu</span></header>
+<main>
+ <h1>Spor Salonu</h1>
+ <p class="lead">İki katın duvar tasarımı için 3D sunum. Bir katı seç; kuş bakışı dolaşabilir, yakınlaşabilir, içeride yürüyebilirsin.</p>
+ <div class="grid">
+  <a class="card" href="giris.html"><div class="k">Kat 0</div><h2>Giriş</h2><p>Karşılama, bar, koşu bandı alanı ve aynalı ağırlık bölümü.</p><span class="go">3D sunumu aç →</span></a>
+  <a class="card" href="alt-kat.html"><div class="k">Kat −1</div><h2>Alt kat</h2><p>Merdivenle inilen antrenman alanı.</p><span class="go">3D sunumu aç →</span></a>
+ </div>
+ <p class="how">Sürükle: döndür · Tekerlek ya da iki parmak: yakınlaş · Çift tık: o noktayı merkeze al · “İçeride yürü”: W A S D / oklar ya da ekrandaki tuşlar.</p>
+</main>
+<footer>© Akın Ayaz · Graffiti Eskişehir. Bu sayfa yalnızca bağlantıyı paylaştığım kişiler içindir.</footer>
+</body>
+</html>
