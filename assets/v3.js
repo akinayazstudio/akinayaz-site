@@ -1,4 +1,4 @@
-/* akinayaz.com — v3: karanlık giriş, beyaz katalog */
+/* akinayaz.com — v3: sade giriş, beyaz katalog */
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -26,7 +26,7 @@
       intro_m: "Tek renkli sprey boya ve toz pastel; perde, pencere gölgesi, figür.", intro_more: "Süren araştırma →",
       sub_install: "Mekâna özgü yerleştirmeler", sub_video: "Video işleri", sub_collective: "Kolektif", sub_proposal: "Öneriler", sub_text: "Metin ve ses",
       year: "Yıl", tech: "Teknik", size: "Ölçü", place: "Yer", other: "Diğer", photos: "fotoğraf", works: "iş", video: "Video",
-      next_sec: "Sonraki bölüm"
+      next_sec: "Sonraki bölüm", home_line: "Görsel sanatçı, Eskişehir. Resim, fotoğraf, video ve yerleştirme."
     },
     en: {
       resim: "Painting", arsiv: "Archive", fotograf: "Photography", projeler: "Projects", atolye: "Studio", sergiler: "Exhibitions", hakkinda: "About",
@@ -42,7 +42,7 @@
       intro_m: "Monochrome spray paint and soft pastel; curtain, window shadow, figure.", intro_more: "Ongoing research →",
       sub_install: "Site-specific installations", sub_video: "Video works", sub_collective: "Collective", sub_proposal: "Proposals", sub_text: "Text & sound",
       year: "Year", tech: "Medium", size: "Size", place: "Place", other: "Other", photos: "photographs", works: "works", video: "Video",
-      next_sec: "Next section"
+      next_sec: "Next section", home_line: "Visual artist, Eskişehir. Painting, photography, video and installation."
     }
   };
   var lang = "tr";
@@ -69,53 +69,20 @@
   }
   $("#menu-btn").addEventListener("click", function () { document.body.classList.toggle("menu-open"); });
 
-  /* ---------- giriş sahneleri ---------- */
-  var NOW = []; CURRENT.forEach(function (g) { NOW = NOW.concat(WORKS.filter(function (w) { return w.grp === g; })); });
-  var homeItems = [{ src: "assets/w/atolye-1.jpg", bw: true, studio: true }].concat(NOW.slice(0, 6).map(function (w) { return { src: src(w.img[0]), w: w }; }));
-  var stage = $("#stage"), scenes = homeItems.map(function (it) {
-    var d = document.createElement("div"); d.className = "scene" + (it.bw ? " bw" : "");
-    d.innerHTML = '<img class="base" alt="" decoding="async"><img class="sharp" alt="" decoding="async">';
-    stage.appendChild(d); return d;
-  });
-  var hi = -1, lock = false, autoT = 0;
-  function loadScene(k) { var el = scenes[k]; if (!el || el.dataset.l) return; el.dataset.l = 1; $$("img", el).forEach(function (im) { im.src = homeItems[k].src; }); }
-  function goHome(k, instant) {
-    var n = homeItems.length; k = ((k % n) + n) % n;
-    var prev = scenes[hi];
-    if (prev && k !== hi) { prev.classList.remove("on"); prev.classList.add("out"); setTimeout(function () { prev.classList.remove("out"); }, 1600); }
-    hi = k; loadScene(k); loadScene((k + 1) % n);
-    var el = scenes[k];
-    if (instant) { el.style.transition = "none"; el.classList.add("on"); el.offsetWidth; el.style.transition = ""; } else el.classList.add("on");
-    $("#home-title").classList.toggle("gone", k !== 0);
-    var it = homeItems[k], c = $("#home-cap");
-    if (it.studio) c.innerHTML = '<a href="#atolye"><span class="m">' + esc(t("studio_cap")) + " →</span></a>";
-    else c.innerHTML = '<a href="#resim"><span class="t">' + esc(title(it.w)) + '</span><span class="m">' + esc([it.w.year, medium(it.w)].filter(Boolean).join(" · ")) + "</span></a>";
-    $("#home-count").innerHTML = "<b>" + pad(k + 1) + "</b> / " + pad(n);
-    clearTimeout(autoT); autoT = setTimeout(function () { if (route === "home") goHome(hi + 1); }, 8000);
+  /* ---------- giriş: sade bölüm listesi ---------- */
+  function renderHomeIndex() {
+    $("#home-index").innerHTML = ROUTES.map(function (r, i) {
+      var c = homeCount(r);
+      return '<a href="#' + r + '"><span class="n">' + pad(i + 1) + '</span><span class="t">' + esc(t(r)) + '</span><span class="c">' + esc(c) + "</span></a>";
+    }).join("");
   }
-  function stepHome(d) { if (lock) return; lock = true; setTimeout(function () { lock = false; }, reduce ? 200 : 1200); goHome(hi + d); }
-  var wheelAcc = 0, wheelT = 0, touchY = null;
-  window.addEventListener("wheel", function (e) {
-    if (route !== "home" || document.body.classList.contains("menu-open")) return;
-    e.preventDefault(); wheelAcc += e.deltaY; clearTimeout(wheelT); wheelT = setTimeout(function () { wheelAcc = 0; }, 160);
-    if (Math.abs(wheelAcc) > 45) { stepHome(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; }
-  }, { passive: false });
-  window.addEventListener("touchstart", function (e) { touchY = e.touches[0].clientY; }, { passive: true });
-  window.addEventListener("touchend", function (e) {
-    if (route !== "home" || touchY == null) return;
-    var d = touchY - e.changedTouches[0].clientY; touchY = null; if (Math.abs(d) > 40) stepHome(d > 0 ? 1 : -1);
-  }, { passive: true });
-  var lens = { x: innerWidth / 2, y: innerHeight / 2, r: 0, tr: 0, last: 0 };
-  document.addEventListener("pointermove", function (e) { lens.x = e.clientX; lens.y = e.clientY; lens.last = performance.now(); lens.tr = Math.max(150, Math.min(innerWidth, innerHeight) * 0.26); });
-  (function tick() {
-    if (route === "home") {
-      if (performance.now() - lens.last > 1400) lens.tr = 0;
-      lens.r += (lens.tr - lens.r) * 0.08;
-      var el = scenes[hi];
-      if (el) { el.style.setProperty("--mx", lens.x + "px"); el.style.setProperty("--my", lens.y + "px"); el.style.setProperty("--r", lens.r.toFixed(1) + "px"); }
-    }
-    requestAnimationFrame(tick);
-  })();
+  function homeCount(r) {
+    if (r === "resim") return WORKS.filter(function (w) { return CURRENT.indexOf(w.grp) >= 0; }).length + " " + t("works");
+    if (r === "arsiv") return WORKS.filter(function (w) { return CURRENT.indexOf(w.grp) < 0; }).length + " " + t("works");
+    if (r === "fotograf") return PHOTO.reduce(function (n, p) { return n + p.img.length; }, 0) + " " + t("photos");
+    if (r === "projeler") return PROJ.length + " " + t("works");
+    return "";
+  }
 
   /* ---------- katalog parçaları ---------- */
   var LISTS = {}; // lightbox gezinmesi için: liste adı -> eser dizisi
@@ -302,8 +269,6 @@
       return;
     }
     if (e.key === "Escape") document.body.classList.remove("menu-open");
-    if (route === "home" && ["ArrowDown", "ArrowRight", "PageDown", " "].indexOf(e.key) >= 0) { e.preventDefault(); stepHome(1); }
-    if (route === "home" && ["ArrowUp", "ArrowLeft", "PageUp"].indexOf(e.key) >= 0) { e.preventDefault(); stepHome(-1); }
   });
   var tsx = null;
   $("#lb-media").addEventListener("touchstart", function (e) { tsx = e.touches[0].clientX; }, { passive: true });
@@ -325,11 +290,10 @@
       $$(".page").forEach(function (p) { p.classList.toggle("on", p.dataset.page === r); });
       document.body.classList.toggle("is-home", r === "home");
       window.scrollTo(0, 0);
-      var nx = ROUTES[(ROUTES.indexOf(r) + 1) % ROUTES.length];
+      var nx = r === "home" ? ROUTES[0] : ROUTES[(ROUTES.indexOf(r) + 1) % ROUTES.length];
       $("#foot-next").href = "#" + nx; $("#foot-next").textContent = t("next_sec") + ": " + t(nx) + " →";
     }
     $$("#nav a").forEach(function (a) { a.classList.toggle("cur", a.dataset.r === r); });
-    if (r === "home" && hi < 0) goHome(0, true);
     if (pendingAnchor) { var an = document.getElementById(pendingAnchor); pendingAnchor = ""; if (an) setTimeout(function () { an.scrollIntoView({ behavior: "smooth" }); }, 350); }
   }
   window.addEventListener("hashchange", onRoute);
@@ -340,10 +304,9 @@
     try { localStorage.setItem("lang", l); } catch (e) {}
     $$("[data-i]").forEach(function (el) { if (T[l][el.dataset.i]) el.textContent = T[l][el.dataset.i]; });
     $$(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === l); });
-    renderNav(); renderAll(); watchGroups();
+    renderNav(); renderHomeIndex(); renderAll(); watchGroups();
     $$("#nav a").forEach(function (a) { a.classList.toggle("cur", a.dataset.r === route); });
-    if (hi >= 0) { var k = hi; hi = -1; goHome(k, true); }
-    if (route && route !== "home") { var nx = ROUTES[(ROUTES.indexOf(route) + 1) % ROUTES.length]; $("#foot-next").textContent = t("next_sec") + ": " + t(nx) + " →"; }
+    if (route) { var nx = route === "home" ? ROUTES[0] : ROUTES[(ROUTES.indexOf(route) + 1) % ROUTES.length]; $("#foot-next").textContent = t("next_sec") + ": " + t(nx) + " →"; }
   }
   $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
 

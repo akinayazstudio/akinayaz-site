@@ -1,5 +1,5 @@
 /* akinayaz.com — v3
-   VOICE: sessiz, galeri duvarı gibi; giriş karanlık sahne, içerisi beyaz kâğıt
+   VOICE: sessiz, galeri duvarı gibi; giriş ve içerisi beyaz kâğıt
    IDEA: sergi künyesi ve katalog sayfası — siyah mürekkep, beyaz zemin, ince çizgi
    PICTURE: eserin kendisi; görseller bulanıktan nete yükleniyor
    COLOUR and TYPE: #fff / #111 / gri; Newsreader başlık, Inter metin
@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 img{display:block;max-width:100%}
 :focus-visible{outline:1px solid currentColor;outline-offset:3px}
-[lang="en"]{display:none} html[lang="en"] [lang="tr"]{display:none} html[lang="en"] [lang="en"]{display:revert}
+body [lang="en"]{display:none} html[lang="en"] body [lang="tr"]{display:none} html[lang="en"] body [lang="en"]{display:revert}
 
 /* ---------- üst çubuk ---------- */
 .bar{position:fixed;inset:0 0 auto 0;z-index:50;height:var(--barh);display:flex;align-items:center;gap:32px;padding:0 clamp(18px,3vw,40px);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .6s var(--ease),color .6s var(--ease),border-color .6s}
@@ -31,9 +31,6 @@ img{display:block;max-width:100%}
 .lang button.on{color:var(--ink)}
 .menu-btn{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:center;gap:6px}
 .menu-btn span{display:block;width:22px;height:1px;background:currentColor;transition:transform .3s}
-body.is-home .bar{background:transparent;backdrop-filter:none;border-color:transparent;color:#f2efe9}
-body.is-home .nav a,body.is-home .lang button{color:rgba(242,239,233,.6)}
-body.is-home .nav a:hover,body.is-home .lang button.on{color:#f2efe9}
 
 /* ---------- sayfalar ---------- */
 .page{display:none}
@@ -135,36 +132,22 @@ body.is-home .nav a:hover,body.is-home .lang button.on{color:#f2efe9}
 .contact a:hover{border-bottom-color:currentColor}
 
 /* alt bilgi */
-.foot{border-top:1px solid var(--line);display:none}
-body:not(.is-home) .foot{display:block}
+.foot{border-top:1px solid var(--line)}
 .foot-in{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;padding-bottom:28px;font-size:13px;color:var(--mute)}
 .foot a:hover{color:var(--ink)}
 .foot-next{color:var(--ink)!important}
 
-/* ---------- giriş (karanlık sahne) ---------- */
-body.is-home{background:var(--night);color:#f2efe9;overflow:hidden}
-.page-home{position:fixed;inset:0;overflow:hidden}
-.stage{position:absolute;inset:0}
-.scene{position:absolute;inset:0;opacity:0;filter:blur(40px);transform:scale(1.04);transition:opacity 1.6s var(--ease),filter 1.8s var(--ease),transform 2.4s var(--ease);pointer-events:none}
-.scene.on{opacity:1;filter:blur(0);transform:scale(1);pointer-events:auto}
-.scene.out{opacity:0;filter:blur(30px);transform:scale(.98)}
-.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.scene .base{filter:blur(14px) brightness(.8);transform:scale(1.05)}
-.scene .sharp{-webkit-mask-image:radial-gradient(circle var(--r,0px) at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%);mask-image:radial-gradient(circle var(--r,0px) at var(--mx,50%) var(--my,50%),#000 55%,transparent 100%)}
-.scene.bw img{filter:grayscale(1)}
-.scene.bw .base{filter:grayscale(1) blur(14px) brightness(.75)}
-.hud{position:absolute;inset:auto 0 0 0;z-index:5;display:flex;justify-content:space-between;align-items:flex-end;padding:0 clamp(18px,3vw,40px) clamp(18px,3vw,34px);pointer-events:none;mix-blend-mode:difference;color:#f2efe9}
-.hud a{pointer-events:auto}
-.hud-cap{margin:0;max-width:44ch}
-.hud-cap .t{display:block;font:italic 300 clamp(24px,3vw,44px)/1.05 var(--serif)}
-.hud-cap .m{display:block;margin-top:8px;font-size:12px;letter-spacing:.04em;opacity:.75}
-.hud-count{margin:0;font-size:12px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
-.hud-count b{font-weight:400;font-size:24px;letter-spacing:0}
-.hud-hint{margin:0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.6;animation:hint 2.4s ease-in-out infinite}
-@keyframes hint{50%{transform:translateY(6px);opacity:.25}}
-.home-title{position:absolute;left:clamp(18px,3vw,40px);top:50%;transform:translateY(-50%);z-index:4;margin:0;font:300 clamp(54px,11vw,190px)/.9 var(--serif);letter-spacing:-.03em;mix-blend-mode:difference;color:#f2efe9;pointer-events:none;transition:opacity 1.2s var(--ease),filter 1.2s var(--ease)}
-.home-title i{font-style:italic}
-.home-title.gone{opacity:0;filter:blur(20px)}
+/* ---------- giriş (sade) ---------- */
+.page-home{padding-top:calc(var(--barh) + clamp(48px,12vh,140px));min-height:100vh}
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,100px);align-items:start;padding-bottom:80px}
+.home-head h1{margin:0;font:300 clamp(48px,7vw,104px)/.95 var(--serif);letter-spacing:-.03em}
+.home-head p{margin:20px 0 0;max-width:36ch;color:#555;font-size:16px}
+.home-index{border-top:1px solid var(--ink)}
+.home-index a{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:baseline;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
+.home-index a:hover{padding-left:10px}
+.home-index .n{font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.home-index .t{font:300 clamp(24px,2.4vw,32px)/1.1 var(--serif)}
+.home-index .c{font-size:12px;color:var(--mute)}
 
 /* ---------- eser penceresi ---------- */
 .lb{position:fixed;inset:0;z-index:60;background:#fff;display:grid;grid-template-columns:minmax(0,1fr) 360px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
@@ -203,9 +186,8 @@ body.lb-open{overflow:hidden}
   .menu-btn{display:flex}
   body.menu-open .menu-btn span:first-child{transform:translateY(3.5px) rotate(45deg)}
   body.menu-open .menu-btn span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
-  body.is-home.menu-open .bar{background:#fff;color:var(--ink)}
   .bar-r{margin-left:auto}
-  .grp,.sec,.intro,.studio,.cv{grid-template-columns:minmax(0,1fr)}
+  .grp,.sec,.intro,.studio,.cv,.home{grid-template-columns:minmax(0,1fr)}
   .grp-l,.sec-l h2{position:static}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}
   .grid.big{grid-template-columns:minmax(0,1fr)}
