@@ -4,6 +4,15 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var ALL = window.WORKS || [], GROUPS = window.GROUPS || {}, RATIO = window.RATIO || {};
+  /* önizleme: duzen.html'de yapılan düzenlemeleri göster (yalnızca bu tarayıcı) */
+  var PREVIEW = false;
+  if (/[?&]onizle/.test(location.search)) {
+    try { var ds = JSON.parse(localStorage.getItem("duzen-v1") || "null"); if (ds && ds.works) { ALL = ds.works.filter(function (w) { return !w.hidden; }); PREVIEW = true; } } catch (e) {}
+    var pb = document.createElement("div"); pb.className = "pv-bar";
+    pb.innerHTML = PREVIEW ? 'ÖNİZLEME — düzenlemelerinle görünüyor · <a href="duzen.html">düzenlemeye dön</a> · <a href="./">gerçek site</a>' : 'Kayıtlı düzenleme yok · <a href="duzen.html">düzenleme sayfası</a>';
+    document.body.appendChild(pb);
+  }
+  var ORDER = {}; ALL.forEach(function (w, i) { ORDER[w.id] = i; });
   var byId = {}; ALL.forEach(function (w) { byId[w.id] = w; });
   var CURRENT = Object.keys(GROUPS).filter(function (k) { return GROUPS[k].current; }).map(Number);
   var WORKS = ALL.filter(function (w) { return w.section === "works"; });
@@ -153,7 +162,7 @@
   function renderProjeler() {
     var SUBS = ["install", "video", "collective", "proposal", "text"];
     var groups = SUBS.map(function (s) {
-      var l = PROJ.filter(function (w) { return w.sub === s; }).sort(function (a, b) { return (a.vno || 0) - (b.vno || 0) || (a.pri || 99) - (b.pri || 99) || b.year - a.year; });
+      var l = PROJ.filter(function (w) { return w.sub === s; }).sort(function (a, b) { return PREVIEW ? ORDER[a.id] - ORDER[b.id] : (a.vno || 0) - (b.vno || 0) || (a.pri || 99) - (b.pri || 99) || b.year - a.year; });
       return l.length ? { anchor: "s-" + s, title: t("sub_" + s), list: l, range: yrange(l) } : null;
     }).filter(Boolean);
     setList("projeler", groups);

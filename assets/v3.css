@@ -177,6 +177,10 @@ body.lb-open{overflow:hidden}
 .lb-nav{display:flex;justify-content:space-between;margin-top:28px;padding-top:16px;border-top:1px solid var(--line);font-size:13px}
 .lb-nav button:disabled{opacity:.25;cursor:default}
 
+/* önizleme şeridi */
+.pv-bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:70;background:#e63c1e;color:#fff;font-size:12px;padding:8px 16px;border-radius:999px;box-shadow:0 4px 18px rgba(0,0,0,.2);white-space:nowrap}
+.pv-bar a{text-decoration:underline}
+
 /* ---------- mobil ---------- */
 @media (max-width:900px){
   .nav{position:fixed;inset:var(--barh) 0 auto 0;flex-direction:column;gap:0;background:#fff;padding:8px clamp(18px,3vw,40px) 20px;border-bottom:1px solid var(--line);transform:translateY(-8px);opacity:0;visibility:hidden;transition:.3s var(--ease)}

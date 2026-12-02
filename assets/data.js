@@ -913,24 +913,10 @@ window.WORKS = [
   "grp": 1,
   "img": [
    "p-isimsiz-2026-35x50-el",
-   "p-isimsiz-2026-35x50-el-detay"
+   "p-isimsiz-2026-35x50-el-detay",
+   "p-isimsiz-2026-35x50-b"
   ],
   "size": "35 × 50 cm"
- },
- {
-  "id": "isimsiz-2026-b",
-  "cat": "painting",
-  "section": "works",
-  "year": 2026,
-  "grp": 1,
-  "medium": {
-   "tr": "Kâğıt üzerine sprey boya",
-   "en": "Spray paint on paper"
-  },
-  "size": "35 × 50 cm",
-  "img": [
-   "p-isimsiz-2026-35x50-b"
-  ]
  },
  {
   "id": "mavi-elips",

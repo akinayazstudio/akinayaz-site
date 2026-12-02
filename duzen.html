@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Düzenle · akinayaz.com</title>
+<style>
+:root{--ink:#111;--mute:#888;--line:#e5e5e5;--soft:#f5f5f4;--hi:#e63c1e}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 10px}
+button:hover{border-color:var(--ink)}
+button.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:12px 24px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.top h1{font-size:16px;margin:0 16px 0 0}
+.top .n{color:var(--mute);margin-right:auto}
+.help{margin:16px 24px 0;padding:12px 16px;background:var(--soft);border-radius:8px;color:#444;font-size:13px}
+.help b{color:var(--ink)}
+.warn{margin:16px 24px 0;padding:12px 16px;background:#fff1ec;border:1px solid #f5c2b4;border-radius:8px;display:none}
+.jump{padding:10px 24px 0;display:flex;gap:6px;flex-wrap:wrap}
+.jump a{font-size:12px;color:#555;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+section.c{margin:28px 24px;border-top:2px solid var(--ink);padding-top:10px}
+section.c h2{margin:0 0 12px;font-size:15px;display:flex;gap:10px;align-items:baseline}
+section.c h2 small{color:var(--mute);font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fff;position:relative}
+.card.hid{opacity:.4;background:repeating-linear-gradient(45deg,#fff,#fff 8px,#f6f6f6 8px,#f6f6f6 16px)}
+.card.over,.drop.over{outline:2px dashed var(--hi);outline-offset:2px}
+.card.mod{border-color:#c9a227}
+.hd{display:flex;gap:8px;align-items:flex-start}
+.grip{cursor:grab;color:#aaa;font-size:18px;line-height:1;padding:2px 4px;user-select:none}
+.grip:active{cursor:grabbing}
+.ttl{flex:1;min-width:0}
+.ttl b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl span{color:var(--mute);font-size:12px}
+.ttl code{font-size:11px;color:#aaa}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px;min-height:72px;padding:4px;border-radius:6px;background:var(--soft)}
+.th{position:relative;width:72px;height:72px;background:#eee;border-radius:4px;overflow:hidden;cursor:grab;border:2px solid transparent}
+.th img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.th.over{border-color:var(--hi)}
+.th .k{position:absolute;left:3px;top:2px;font-size:10px;background:rgba(255,255,255,.85);padding:0 4px;border-radius:3px}
+.th .x{position:absolute;right:2px;top:2px;width:18px;height:18px;padding:0;border-radius:50%;font-size:11px;line-height:16px;background:rgba(255,255,255,.9);display:none}
+.th:hover .x{display:block}
+.th.vid{display:flex;align-items:center;justify-content:center;font-size:11px;color:#666;cursor:default}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{font-size:12px;padding:3px 8px}
+.form{display:none;margin-top:8px;gap:6px;grid-template-columns:70px 1fr;font-size:12px;align-items:center}
+.card.open .form{display:grid}
+.form input{font:inherit;border:1px solid var(--line);border-radius:4px;padding:4px 6px;width:100%}
+.note{width:100%;margin-top:8px;font:inherit;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:5px 7px;resize:vertical;min-height:30px}
+.note:not(:placeholder-shown){border-color:var(--hi);background:#fff8f6}
+.drop{border:1px dashed #ccc;border-radius:8px;display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:12px;min-height:80px;padding:10px}
+.big{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}
+.big img{max-width:92vw;max-height:92vh}
+.out{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:40}
+.out>div{background:#fff;border-radius:10px;width:min(760px,94vw);max-height:90vh;display:flex;flex-direction:column;padding:18px}
+.out textarea{flex:1;min-height:340px;font:12px/1.45 ui-monospace,monospace;border:1px solid var(--line);border-radius:6px;padding:10px}
+.out .r{display:flex;gap:8px;justify-content:flex-end;margin-top:10px;align-items:center}
+.out .ok{color:#1a7f37;margin-right:auto}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>Site düzenleme</h1>
+  <span class="n" id="count">Değişiklik yok</span>
+  <button type="button" id="preview">Sitede önizle ↗</button>
+  <button type="button" id="reset">Sıfırla</button>
+  <button type="button" class="dark" id="export">Değişiklikleri kopyala</button>
+</div>
+<div class="warn" id="warn">Bu arada site güncellendi, kayıtlı düzenlemelerin eski sürüme göre yapılmış. Gönderdiysen <b>Sıfırla</b>'ya bas; göndermediysen önce <b>Değişiklikleri kopyala</b>.</div>
+<div class="help">
+  <b>Görseli taşı:</b> küçük resmi tut, başka bir eserin üstüne bırak (o eserin görseli olur) ya da aynı eserde sırasını değiştir.
+  <b>Eseri taşı:</b> sol üstteki ⠿ tutamağından tutup başka bir eserin önüne ya da başka bir bölüme bırak.
+  <b>Görseli ayrı eser yap:</b> bölüm sonundaki kesikli kutuya bırak.
+  Görsele tıklayınca büyür. Düzenlemeler bu tarayıcıda saklanır; bitince <b>Değişiklikleri kopyala</b>'ya bas ve sohbete yapıştır.
+</div>
+<nav class="jump" id="jump"></nav>
+<div id="root"></div>
+<div class="big" id="big"><img alt=""></div>
+<div class="out" id="out"><div>
+  <p style="margin:0 0 10px"><b>Bunu kopyalayıp Claude'a yapıştır.</b></p>
+  <textarea id="outtxt" readonly></textarea>
+  <div class="r"><span class="ok" id="ok"></span><button type="button" id="copy" class="dark">Kopyala</button><button type="button" id="close">Kapat</button></div>
+</div></div>
+
+<script src="assets/data.js?v=4"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var ORIG = JSON.parse(JSON.stringify(window.WORKS || [])), GROUPS = window.GROUPS || {};
+  var KEY = "duzen-v1";
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return String(h); }
+  var BASE = hash(JSON.stringify(ORIG));
+  var st = null;
+  try { st = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+  if (!st || !st.works) st = { base: BASE, works: JSON.parse(JSON.stringify(ORIG)), notes: {} };
+  if (st.base !== BASE) $("#warn").style.display = "block";
+  var W = st.works;
+
+  var SUBS = { install: "Mekâna özgü yerleştirmeler", video: "Video işleri", collective: "Kolektif", proposal: "Öneriler", text: "Metin ve ses" };
+  function ckey(w) { return w.section === "photo" ? "f" : w.section === "projects" ? "p:" + (w.sub || "") : "w:" + (w.grp || 0); }
+  function containers() {
+    var cur = Object.keys(GROUPS).filter(function (k) { return GROUPS[k].current; });
+    var arc = Object.keys(GROUPS).filter(function (k) { return !GROUPS[k].current; })
+      .sort(function (a, b) { return (GROUPS[a].order || 99) - (GROUPS[b].order || 99) || a - b; });
+    var list = cur.map(function (k) { return { key: "w:" + k, title: "Resim · " + GROUPS[k].tr }; })
+      .concat(arc.map(function (k) { return { key: "w:" + k, title: "Arşiv · " + GROUPS[k].tr }; }));
+    if (W.some(function (w) { return w.section === "works" && !GROUPS[w.grp]; })) list.push({ key: "w:0", title: "Arşiv · Diğer" });
+    Object.keys(SUBS).forEach(function (s) { list.push({ key: "p:" + s, title: "Projeler · " + SUBS[s] }); });
+    list.push({ key: "f", title: "Fotoğraf · seriler" });
+    return list;
+  }
+  function setC(w, key) {
+    if (key === "f") return;
+    if (key.slice(0, 2) === "p:") { w.section = "projects"; w.sub = key.slice(2); delete w.grp; }
+    else { w.section = "works"; w.grp = +key.slice(2); delete w.sub; }
+  }
+  function byId(id) { for (var i = 0; i < W.length; i++) if (W[i].id === id) return W[i]; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function src(n) { return "assets/w/" + n + ".jpg"; }
+  function origOf(id) { for (var i = 0; i < ORIG.length; i++) if (ORIG[i].id === id) return ORIG[i]; }
+  function strip(w) { var c = JSON.parse(JSON.stringify(w)); delete c.hidden; return JSON.stringify(c); }
+
+  function save() { st.base = st.base || BASE; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} updCount(); }
+
+  function render() {
+    var C = containers();
+    $("#jump").innerHTML = C.map(function (c, i) { return '<a href="#c' + i + '">' + esc(c.title) + "</a>"; }).join("");
+    $("#root").innerHTML = C.map(function (c, ci) {
+      var items = W.filter(function (w) { return ckey(w) === c.key; });
+      return '<section class="c" id="c' + ci + '"><h2>' + esc(c.title) + " <small>" + items.length + "</small></h2>" +
+        '<div class="cards" data-c="' + c.key + '">' + items.map(card).join("") +
+        '<div class="drop" data-c="' + c.key + '">' + (c.key === "f" ? "Seri sonuna bırak" : "Eseri buraya bırak: bölümün sonuna taşınır<br>Görseli bırak: ayrı eser olur") + "</div></div></section>";
+    }).join("");
+    updCount();
+  }
+  function card(w) {
+    var o = origOf(w.id), mod = !o || strip(o) !== strip(w);
+    var t = w.title || "İsimsiz", meta = [w.year, w.size, w.medium && w.medium.tr].filter(Boolean).join(" · ");
+    var th = (w.img || []).map(function (n, k) {
+      return '<div class="th" draggable="true" data-w="' + esc(w.id) + '" data-k="' + k + '" title="' + esc(n) + '"><img loading="lazy" alt="" src="' + src(n) + '"><span class="k">' + (k + 1) + '</span><button type="button" class="x" data-del title="Görseli sil">✕</button></div>';
+    }).join("") + (w.video ? '<div class="th vid">YouTube</div>' : "") + (w.vfiles || []).map(function () { return '<div class="th vid">▶ video</div>'; }).join("");
+    var f = function (lbl, k, v) { return "<label>" + lbl + '</label><input data-f="' + k + '" value="' + esc(v) + '">'; };
+    return '<div class="card' + (w.hidden ? " hid" : "") + (mod ? " mod" : "") + '" data-w="' + esc(w.id) + '">' +
+      '<div class="hd"><span class="grip" draggable="true" title="Eseri taşı">⠿</span><div class="ttl"><b>' + esc(t) + (w.num ? " (" + esc(w.num) + ")" : "") + "</b><span>" + esc(meta) + "</span> <code>" + esc(w.id) + "</code></div></div>" +
+      '<div class="thumbs" data-w="' + esc(w.id) + '">' + th + "</div>" +
+      '<div class="acts"><button type="button" data-hide>' + (w.hidden ? "Göster" : "Gizle") + '</button><button type="button" data-edit>Bilgileri düzenle</button></div>' +
+      '<div class="form">' + f("Başlık", "title", w.title) + f("EN başlık", "en", w.en) + f("Yıl", "year", w.year) + f("Ölçü", "size", w.size) +
+      f("Teknik", "medium.tr", w.medium && w.medium.tr) + f("EN teknik", "medium.en", w.medium && w.medium.en) + "</div>" +
+      '<textarea class="note" rows="1" placeholder="Not ekle (ör. bu görsel çok karanlık, değiştirelim)">' + esc(st.notes[w.id] || "") + "</textarea></div>";
+  }
+
+  /* sürükle-bırak */
+  var drag = null;
+  document.addEventListener("dragstart", function (e) {
+    var th = e.target.closest && e.target.closest(".th[draggable]");
+    var g = e.target.closest && e.target.closest(".grip");
+    if (th) drag = { t: "img", w: th.dataset.w, k: +th.dataset.k };
+    else if (g) drag = { t: "work", w: g.closest(".card").dataset.w };
+    else return;
+    e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", drag.w); } catch (x) {}
+    if (g) e.dataTransfer.setDragImage(g.closest(".card"), 20, 20);
+  });
+  function target(e) {
+    var el = e.target.closest && e.target.closest(".th[draggable], .card, .drop");
+    if (!el || !drag) return null;
+    if (drag.t === "work" && el.classList.contains("th")) el = el.closest(".card");
+    return el;
+  }
+  var lastOver = null;
+  document.addEventListener("dragover", function (e) {
+    var el = target(e); if (!el) return;
+    e.preventDefault();
+    if (lastOver !== el) { if (lastOver) lastOver.classList.remove("over"); el.classList.add("over"); lastOver = el; }
+  });
+  document.addEventListener("dragend", function () { if (lastOver) lastOver.classList.remove("over"); lastOver = null; drag = null; });
+  document.addEventListener("drop", function (e) {
+    var el = target(e); if (!el) return; e.preventDefault();
+    if (lastOver) lastOver.classList.remove("over"); lastOver = null;
+    var d = drag; drag = null;
+    if (d.t === "img") dropImg(d, el); else dropWork(d, el);
+    save(); render();
+  });
+  function dropImg(d, el) {
+    var from = byId(d.w), name = from.img[d.k];
+    if (el.classList.contains("drop")) {
+      var key = el.dataset.c; if (key === "f" && from.section !== "photo") return;
+      from.img.splice(d.k, 1);
+      var nw = { id: from.id + "-" + Math.random().toString(36).slice(2, 6), year: from.year, cat: from.cat, section: from.section, medium: from.medium, size: from.size, img: [name] };
+      setC(nw, key); if (key === "f") { nw.section = "photo"; nw.num = "?"; nw.title = "Yeni seri"; }
+      insertAfterLast(nw, key); return;
+    }
+    var to, at;
+    if (el.classList.contains("th")) { to = byId(el.dataset.w); at = +el.dataset.k; }
+    else { to = byId(el.dataset.w); at = to.img ? to.img.length : 0; }
+    if (!to) return;
+    to.img = to.img || [];
+    if (to === from) { from.img.splice(d.k, 1); if (d.k < at) at--; from.img.splice(at, 0, name); return; }
+    from.img.splice(d.k, 1); to.img.splice(at, 0, name);
+  }
+  function dropWork(d, el) {
+    var w = byId(d.w), key;
+    if (el.classList.contains("drop")) {
+      key = el.dataset.c; if ((key === "f") !== (w.section === "photo")) return;
+      W.splice(W.indexOf(w), 1); setC(w, key); insertAfterLast(w, key); return;
+    }
+    var tw = byId(el.dataset.w); if (!tw || tw === w) return;
+    key = ckey(tw); if ((key === "f") !== (w.section === "photo")) return;
+    W.splice(W.indexOf(w), 1); setC(w, key); W.splice(W.indexOf(tw), 0, w);
+  }
+  function insertAfterLast(w, key) {
+    var idx = -1; W.forEach(function (x, i) { if (x !== w && ckey(x) === key) idx = i; });
+    if (idx < 0) W.push(w); else W.splice(idx + 1, 0, w);
+  }
+
+  /* tıklamalar ve alanlar */
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest && e.target.closest(".card"); var w = c && byId(c.dataset.w);
+    if (e.target.closest("[data-del]")) {
+      var th = e.target.closest(".th"); if (!confirm("Bu görsel bu eserden çıkarılsın mı?")) return;
+      w.img.splice(+th.dataset.k, 1); save(); render(); return;
+    }
+    if (e.target.closest("[data-hide]")) { w.hidden = !w.hidden; if (!w.hidden) delete w.hidden; save(); render(); return; }
+    if (e.target.closest("[data-edit]")) { c.classList.toggle("open"); return; }
+    var th2 = e.target.closest(".th[draggable]");
+    if (th2) { var b = $("#big"); $("img", b).src = $("img", th2).src; b.style.display = "flex"; return; }
+    if (e.target.closest("#big")) { $("#big").style.display = "none"; }
+  });
+  document.addEventListener("change", function (e) {
+    var inp = e.target.closest("[data-f]"); if (!inp) return;
+    var w = byId(inp.closest(".card").dataset.w), f = inp.dataset.f, v = inp.value.trim();
+    if (f === "year" && /^\d{4}$/.test(v)) v = +v;
+    if (f.indexOf("medium.") === 0) { w.medium = w.medium || {}; if (v) w.medium[f.slice(7)] = v; else delete w.medium[f.slice(7)]; }
+    else if (v === "") delete w[f]; else w[f] = v;
+    save(); render();
+    var nc = document.querySelector('.card[data-w="' + CSS.escape(w.id) + '"]'); if (nc) nc.classList.add("open");
+  });
+  document.addEventListener("input", function (e) {
+    if (!e.target.classList.contains("note")) return;
+    var id = e.target.closest(".card").dataset.w, v = e.target.value;
+    if (v.trim()) st.notes[id] = v; else delete st.notes[id];
+    save();
+  });
+
+  /* dışa aktar */
+  function changes() {
+    var lines = [], changed = [], removed = [], added = [];
+    var ids = {}; W.forEach(function (w) { ids[w.id] = 1; });
+    ORIG.forEach(function (o) { if (!ids[o.id]) removed.push(o.id); });
+    W.forEach(function (w) {
+      var o = origOf(w.id), t = '"' + (w.title || "İsimsiz") + '" (' + w.id + ")";
+      if (!o) { added.push(w); lines.push("+ Yeni eser: " + t + " — görseller: " + (w.img || []).join(", ")); return; }
+      if (w.hidden) lines.push("− Gizle: " + t);
+      if (strip(o) === strip(w)) return;
+      changed.push(w);
+      var oi = (o.img || []).join(","), ni = (w.img || []).join(",");
+      if (oi !== ni) {
+        var gone = (o.img || []).filter(function (n) { return (w.img || []).indexOf(n) < 0; });
+        var came = (w.img || []).filter(function (n) { return (o.img || []).indexOf(n) < 0; });
+        if (came.length) lines.push("→ " + t + " şu görselleri aldı: " + came.join(", "));
+        if (gone.length) lines.push("← " + t + " şu görselleri bıraktı: " + gone.join(", "));
+        if (!came.length && !gone.length) lines.push("↕ " + t + " görsel sırası: " + ni);
+      }
+      if (ckey(o) !== ckey(w)) lines.push("⇄ " + t + " bölüm değişti: " + ckey(o) + " → " + ckey(w));
+      ["title", "en", "year", "size"].forEach(function (f) { if (String(o[f] || "") !== String(w[f] || "")) lines.push("✎ " + t + " " + f + ": " + (o[f] || "—") + " → " + (w[f] || "—")); });
+      if (JSON.stringify(o.medium || {}) !== JSON.stringify(w.medium || {})) lines.push("✎ " + t + " teknik: " + JSON.stringify(w.medium));
+    });
+    removed.forEach(function (id) { lines.push("✕ Eser kalktı: " + id); });
+    var order = {}, orderOrig = {};
+    function ord(list, into) { list.forEach(function (w) { var k = ckey(w); (into[k] = into[k] || []).push(w.id); }); }
+    ord(W, order); ord(ORIG, orderOrig);
+    var ordChanged = {};
+    Object.keys(order).forEach(function (k) { if ((order[k] || []).join() !== (orderOrig[k] || []).join()) ordChanged[k] = order[k]; });
+    if (Object.keys(ordChanged).length) lines.push("↕ Sıra değişen bölümler: " + Object.keys(ordChanged).join(", "));
+    Object.keys(st.notes).forEach(function (id) { var w = byId(id) || {}; lines.push('✉ Not — "' + (w.title || "İsimsiz") + '" (' + id + "): " + st.notes[id]); });
+    var hidden = W.filter(function (w) { return w.hidden; }).map(function (w) { return w.id; });
+    return { lines: lines, data: { base: st.base, changed: changed.concat(added).map(function (w) { var c = JSON.parse(JSON.stringify(w)); delete c.hidden; return c; }), removed: removed, hidden: hidden, order: ordChanged, notes: st.notes } };
+  }
+  function updCount() { var n = changes().lines.length; $("#count").textContent = n ? n + " değişiklik" : "Değişiklik yok"; }
+  $("#export").addEventListener("click", function () {
+    var c = changes();
+    $("#outtxt").value = "SİTE DÜZENLEMELERİ (duzen.html)\n" + (c.lines.length ? c.lines.join("\n") : "(değişiklik yok)") + "\n\n```json\n" + JSON.stringify(c.data) + "\n```";
+    $("#ok").textContent = ""; $("#out").style.display = "flex"; doCopy();
+  });
+  function doCopy() {
+    var t = $("#outtxt");
+    (navigator.clipboard ? navigator.clipboard.writeText(t.value) : Promise.reject()).then(function () { $("#ok").textContent = "Panoya kopyalandı ✓"; })
+      .catch(function () { t.select(); try { document.execCommand("copy"); $("#ok").textContent = "Panoya kopyalandı ✓"; } catch (e) { $("#ok").textContent = "Elle seç ve kopyala (Ctrl+C)"; } });
+  }
+  $("#copy").addEventListener("click", doCopy);
+  $("#close").addEventListener("click", function () { $("#out").style.display = "none"; });
+  $("#reset").addEventListener("click", function () {
+    if (!confirm("Bu tarayıcıdaki tüm düzenlemeler silinip sitenin şu anki haline dönülsün mü?")) return;
+    try { localStorage.removeItem(KEY); } catch (e) {} location.reload();
+  });
+  $("#preview").addEventListener("click", function () { window.open("./?onizle#resim", "_blank"); });
+
+  render();
+})();
+</script>
+</body>
+</html>
