@@ -66,35 +66,40 @@ window.WORKS = [
   ]
  },
  {
-  "id": "kokmus-curuyordu",
-  "year": 2021,
+  "id": "islak",
+  "year": 2023,
   "cat": "object",
   "section": "works",
-  "title": "Kokmuş Çürüyordu İyice",
-  "en": "It Was Stinking and Rotting",
+  "title": "Islak",
+  "en": "Wet",
   "medium": {
-   "tr": "Alana özgü yerleştirme, poster ve yapıştırıcı — Ankara, Kocatepe",
-   "en": "Site-specific installation, poster and glue — Ankara, Kocatepe"
+   "tr": "Alana özgü yerleştirme, poster, un, su, şeker",
+   "en": "Site-specific installation, poster, flour, water, sugar"
   },
-  "grp": 4,
+  "size": "150 × 120 cm",
+  "grp": 6,
   "img": [
-   "kokmus-curuyordu-1",
-   "kokmus-curuyordu-2"
+   "islak-1",
+   "islak-2",
+   "islak-3"
   ]
  },
  {
-  "id": "isimsiz-metal-ev",
-  "year": 2021,
+  "id": "afiyetle",
+  "year": 2023,
   "cat": "object",
   "section": "works",
+  "title": "Afiyetle",
+  "en": "Bon Appétit",
   "medium": {
-   "tr": "Metal heykel",
-   "en": "Metal sculpture"
+   "tr": "Buluntu nesnelerle yerleştirme (prototip)",
+   "en": "Installation with found objects (prototype)"
   },
   "grp": 4,
   "img": [
-   "isimsiz-metal-ev-1",
-   "isimsiz-metal-ev-2"
+   "afiyetle-1",
+   "afiyetle-2",
+   "afiyetle-3"
   ]
  },
  {
@@ -162,20 +167,25 @@ window.WORKS = [
   ]
  },
  {
-  "id": "otoportre-2023-sunta",
-  "year": 2023,
+  "id": "gorunenin-altinda",
+  "year": 2025,
   "cat": "painting",
   "section": "works",
-  "title": "Otoportre",
-  "en": "Self-portrait",
+  "title": "Görünenin Altında",
+  "en": "Beneath the Surface",
   "medium": {
-   "tr": "Sunta üzerine karışık teknik (yağlı boya, sprey)",
-   "en": "Mixed media on chipboard (oil, spray)"
+   "tr": "Yağlı boya",
+   "en": "Oil paint"
   },
-  "size": "200 × 50 cm",
+  "size": "100 × 70 cm",
+  "text": {
+   "tr": "Duşta alınmış, kendimden yola çıkarak verdiğim bir kararla başladı. Plansızdı, biçimsel kaygılardan uzaktı. Bu resim, biziz: gösterdiğimizin altında yatan çürümüş, tepkisiz, palyatif ruhlarımızın ve bedenlerimizin bir çıktısı.",
+   "en": "It began with a decision made in the shower, starting from myself. Unplanned, free of formal concerns. This painting is us: an output of the decayed, unresponsive, palliative souls and bodies beneath what we show."
+  },
   "grp": 3,
   "img": [
-   "otoportre-2023-sunta-1"
+   "gorunenin-altinda-1",
+   "gorunenin-altinda-2"
   ]
  },
  {
@@ -193,25 +203,6 @@ window.WORKS = [
   "grp": 9,
   "img": [
    "otoportre-2023-tukenmez-1"
-  ]
- },
- {
-  "id": "islak",
-  "year": 2023,
-  "cat": "object",
-  "section": "works",
-  "title": "Islak",
-  "en": "Wet",
-  "medium": {
-   "tr": "Alana özgü yerleştirme, poster, un, su, şeker",
-   "en": "Site-specific installation, poster, flour, water, sugar"
-  },
-  "size": "150 × 120 cm",
-  "grp": 6,
-  "img": [
-   "islak-1",
-   "islak-2",
-   "islak-3"
   ]
  },
  {
@@ -250,83 +241,59 @@ window.WORKS = [
   ]
  },
  {
-  "id": "afiyetle",
-  "year": 2023,
+  "id": "kokmus-curuyordu",
+  "year": 2021,
   "cat": "object",
   "section": "works",
-  "title": "Afiyetle",
-  "en": "Bon Appétit",
+  "title": "Kokmuş Çürüyordu İyice",
+  "en": "It Was Stinking and Rotting",
   "medium": {
-   "tr": "Buluntu nesnelerle yerleştirme (prototip)",
-   "en": "Installation with found objects (prototype)"
+   "tr": "Alana özgü yerleştirme, poster ve yapıştırıcı — Ankara, Kocatepe",
+   "en": "Site-specific installation, poster and glue — Ankara, Kocatepe"
   },
-  "grp": 4,
+  "grp": 6,
   "img": [
-   "afiyetle-1",
-   "afiyetle-2",
-   "afiyetle-3"
+   "kokmus-curuyordu-1",
+   "kokmus-curuyordu-2"
   ]
  },
  {
-  "id": "buzagi-emme-onleyici",
-  "year": 2023,
+  "id": "isimsiz-metal-ev",
+  "year": 2021,
   "cat": "object",
   "section": "works",
-  "title": "Buzağı Emme Önleyici",
-  "en": "Calf Weaning Ring",
   "medium": {
-   "tr": "Yerleştirme",
-   "en": "Installation"
+   "tr": "Metal heykel",
+   "en": "Metal sculpture"
   },
-  "size": "5 cm",
-  "check": "görsel yok",
   "grp": 4,
-  "img": []
+  "img": [
+   "isimsiz-metal-ev-1",
+   "isimsiz-metal-ev-2"
+  ]
  },
  {
-  "id": "yikim",
+  "id": "igony",
   "year": 2024,
-  "cat": "painting",
+  "cat": "object",
   "section": "works",
-  "title": "Yıkım",
-  "en": "Ruin",
+  "title": "Igony",
   "medium": {
-   "tr": "Tuval üzerine yağlı pastel",
-   "en": "Oil pastel on canvas"
+   "tr": "Metal iskelet, ısı yalıtım levhası, sıva harcı",
+   "en": "Metal frame, insulation board, plaster mortar"
   },
-  "size": "25 × 25 cm",
-  "aka": "2A kataloğunda: Hadi Bakıyorum Ben",
-  "grp": 11,
-  "img": [
-   "p-deformasyon-2024-25x25-b",
-   "yikim-2"
-  ],
+  "size": "230 × 165 × 130 cm",
   "text": {
-   "tr": "Önceki dönem işlerimdeki deformasyonlara örnek",
-   "en": "An example of the deformations in my earlier work"
-  }
- },
- {
-  "id": "ceza",
-  "year": 2024,
-  "cat": "painting",
-  "section": "works",
-  "title": "Ceza",
-  "en": "Punishment",
-  "medium": {
-   "tr": "Tuval üzerine yağlı pastel",
-   "en": "Oil pastel on canvas"
+   "tr": "16. Teras Sergisi'ne 'Agoni' adıyla önerildi.",
+   "en": "Proposed to the 16th Terrace Exhibition under the title 'Agony'."
   },
-  "size": "25 × 25 cm",
-  "grp": 11,
+  "grp": 4,
   "img": [
-   "p-deformasyon-2024-25x25-a",
-   "ceza-2"
-  ],
-  "text": {
-   "tr": "Önceki dönem işlerimdeki deformasyonlara örnek",
-   "en": "An example of the deformations in my earlier work"
-  }
+   "igony-1",
+   "igony-2",
+   "igony-3",
+   "igony-4"
+  ]
  },
  {
   "id": "misafir",
@@ -365,6 +332,51 @@ window.WORKS = [
   ]
  },
  {
+  "id": "ceza",
+  "year": 2024,
+  "cat": "painting",
+  "section": "works",
+  "title": "Ceza",
+  "en": "Punishment",
+  "medium": {
+   "tr": "Tuval üzerine yağlı pastel",
+   "en": "Oil pastel on canvas"
+  },
+  "size": "25 × 25 cm",
+  "grp": 8,
+  "img": [
+   "p-deformasyon-2024-25x25-a",
+   "ceza-2"
+  ],
+  "text": {
+   "tr": "Önceki dönem işlerimdeki deformasyonlara örnek",
+   "en": "An example of the deformations in my earlier work"
+  }
+ },
+ {
+  "id": "yikim",
+  "year": 2024,
+  "cat": "painting",
+  "section": "works",
+  "title": "Yıkım",
+  "en": "Ruin",
+  "medium": {
+   "tr": "Tuval üzerine yağlı pastel",
+   "en": "Oil pastel on canvas"
+  },
+  "size": "25 × 25 cm",
+  "aka": "2A kataloğunda: Hadi Bakıyorum Ben",
+  "grp": 8,
+  "img": [
+   "p-deformasyon-2024-25x25-b",
+   "yikim-2"
+  ],
+  "text": {
+   "tr": "Önceki dönem işlerimdeki deformasyonlara örnek",
+   "en": "An example of the deformations in my earlier work"
+  }
+ },
+ {
   "id": "aramizda",
   "year": 2024,
   "cat": "painting",
@@ -377,7 +389,7 @@ window.WORKS = [
   },
   "size": "35 × 50 cm",
   "aka": "2A kataloğunda: Hoş geldin (2023)",
-  "grp": 9,
+  "grp": 8,
   "img": [
    "aramizda-1",
    "aramizda-2",
@@ -403,21 +415,26 @@ window.WORKS = [
   ]
  },
  {
-  "id": "geldim",
-  "year": 2024,
+  "id": "urkek-bir-yabani",
+  "year": 2025,
   "cat": "painting",
   "section": "works",
-  "title": "Geldim",
-  "en": "I'm Here Now",
+  "title": "Ürkek Bir Yabani",
+  "en": "A Timid Wild One",
   "medium": {
-   "tr": "Toz pastel",
-   "en": "Soft pastel"
+   "tr": "Yağlı boya ve pastel",
+   "en": "Oil and pastel"
   },
-  "size": "35 × 25 cm",
-  "aka": "Portfolyo 2025: 30×20",
+  "size": "100 × 70 cm",
+  "aka": "2A kataloğunda: Otopsi Esnasında (2024)",
+  "text": {
+   "tr": "Bir korkak yabaninin tekinsiz bir mekânda kendine yaptığı otopsinin görüntüsü.",
+   "en": "The image of an autopsy a timid wild one performs on itself in an uncanny space."
+  },
   "grp": 3,
   "img": [
-   "geldim-1"
+   "urkek-bir-yabani-1",
+   "urkek-bir-yabani-2"
   ]
  },
  {
@@ -433,6 +450,124 @@ window.WORKS = [
   "grp": 7,
   "img": [
    "pembe-sari-yuz-1"
+  ]
+ },
+ {
+  "id": "yanlislikla",
+  "year": 2025,
+  "cat": "painting",
+  "section": "works",
+  "title": "Yanlışıkla",
+  "en": "By Mistake",
+  "medium": {
+   "tr": "Yağlı boya",
+   "en": "Oil paint"
+  },
+  "size": "100 × 70 cm",
+  "aka": "Portfolyo 2025: İsimsiz; 2A kataloğunda: Sevgi Eksikliği",
+  "text": {
+   "tr": "Yanlışıkla hayata gelmiş çocuklar, yanlışıkla büyümeye çalıştılar.",
+   "en": "Children who came into life by mistake tried to grow up by mistake."
+  },
+  "grp": 3,
+  "img": [
+   "yanlislikla-1",
+   "yanlislikla-2"
+  ]
+ },
+ {
+  "id": "otoportre-2023-sunta",
+  "year": 2023,
+  "cat": "painting",
+  "section": "works",
+  "title": "Otoportre",
+  "en": "Self-portrait",
+  "medium": {
+   "tr": "Sunta üzerine karışık teknik (yağlı boya, sprey)",
+   "en": "Mixed media on chipboard (oil, spray)"
+  },
+  "size": "200 × 50 cm",
+  "grp": 3,
+  "img": [
+   "otoportre-2023-sunta-1"
+  ]
+ },
+ {
+  "id": "takim-elbiseli-cocuk",
+  "year": 2024,
+  "cat": "painting",
+  "section": "works",
+  "medium": {
+   "tr": "Yağlı pastel",
+   "en": "Oil pastel"
+  },
+  "check": "künye",
+  "grp": 9,
+  "img": [
+   "takim-elbiseli-cocuk-1"
+  ]
+ },
+ {
+  "id": "portre-murekkep-2024",
+  "year": 2024,
+  "cat": "drawing",
+  "section": "works",
+  "medium": {
+   "tr": "Kâğıt üzerine mürekkep",
+   "en": "Ink on paper"
+  },
+  "check": "künye",
+  "grp": 9,
+  "img": [
+   "portre-murekkep-2024-1"
+  ]
+ },
+ {
+  "id": "buzagi-emme-onleyici",
+  "year": 2023,
+  "cat": "object",
+  "section": "works",
+  "title": "Buzağı Emme Önleyici",
+  "en": "Calf Weaning Ring",
+  "medium": {
+   "tr": "Yerleştirme",
+   "en": "Installation"
+  },
+  "size": "5 cm",
+  "check": "görsel yok",
+  "grp": 4,
+  "img": []
+ },
+ {
+  "id": "kavga",
+  "year": 2024,
+  "cat": "object",
+  "section": "works",
+  "title": "Kavga",
+  "en": "Fight",
+  "medium": {
+   "tr": "Sprey ile kamusal alana müdahale",
+   "en": "Spray intervention in public space"
+  },
+  "place": "Eskişehir",
+  "grp": 6,
+  "img": [
+   "kavga-1"
+  ]
+ },
+ {
+  "id": "isimsiz-mudahale-1",
+  "year": 2024,
+  "cat": "object",
+  "section": "works",
+  "medium": {
+   "tr": "Sprey ile kamusal alana müdahale",
+   "en": "Spray intervention in public space"
+  },
+  "grp": 6,
+  "img": [
+   "isimsiz-mudahale-1-1",
+   "isimsiz-mudahale-1-2"
   ]
  },
  {
@@ -474,159 +609,6 @@ window.WORKS = [
   ]
  },
  {
-  "id": "takim-elbiseli-cocuk",
-  "year": 2024,
-  "cat": "painting",
-  "section": "works",
-  "medium": {
-   "tr": "Yağlı pastel",
-   "en": "Oil pastel"
-  },
-  "check": "künye",
-  "grp": 9,
-  "img": [
-   "takim-elbiseli-cocuk-1"
-  ]
- },
- {
-  "id": "portre-murekkep-2024",
-  "year": 2024,
-  "cat": "drawing",
-  "section": "works",
-  "medium": {
-   "tr": "Kâğıt üzerine mürekkep",
-   "en": "Ink on paper"
-  },
-  "check": "künye",
-  "grp": 9,
-  "img": [
-   "portre-murekkep-2024-1"
-  ]
- },
- {
-  "id": "igony",
-  "year": 2024,
-  "cat": "object",
-  "section": "works",
-  "title": "Igony",
-  "medium": {
-   "tr": "Metal iskelet, ısı yalıtım levhası, sıva harcı",
-   "en": "Metal frame, insulation board, plaster mortar"
-  },
-  "size": "230 × 165 × 130 cm",
-  "text": {
-   "tr": "16. Teras Sergisi'ne 'Agoni' adıyla önerildi.",
-   "en": "Proposed to the 16th Terrace Exhibition under the title 'Agony'."
-  },
-  "grp": 4,
-  "img": [
-   "igony-1",
-   "igony-2",
-   "igony-3",
-   "igony-4"
-  ]
- },
- {
-  "id": "kavga",
-  "year": 2024,
-  "cat": "object",
-  "section": "works",
-  "title": "Kavga",
-  "en": "Fight",
-  "medium": {
-   "tr": "Sprey ile kamusal alana müdahale",
-   "en": "Spray intervention in public space"
-  },
-  "place": "Eskişehir",
-  "grp": 6,
-  "img": [
-   "kavga-1"
-  ]
- },
- {
-  "id": "isimsiz-mudahale-1",
-  "year": 2024,
-  "cat": "object",
-  "section": "works",
-  "medium": {
-   "tr": "Sprey ile kamusal alana müdahale",
-   "en": "Spray intervention in public space"
-  },
-  "grp": 6,
-  "img": [
-   "isimsiz-mudahale-1-1",
-   "isimsiz-mudahale-1-2"
-  ]
- },
- {
-  "id": "gorunenin-altinda",
-  "year": 2025,
-  "cat": "painting",
-  "section": "works",
-  "title": "Görünenin Altında",
-  "en": "Beneath the Surface",
-  "medium": {
-   "tr": "Yağlı boya",
-   "en": "Oil paint"
-  },
-  "size": "100 × 70 cm",
-  "text": {
-   "tr": "Duşta alınmış, kendimden yola çıkarak verdiğim bir kararla başladı. Plansızdı, biçimsel kaygılardan uzaktı. Bu resim, biziz: gösterdiğimizin altında yatan çürümüş, tepkisiz, palyatif ruhlarımızın ve bedenlerimizin bir çıktısı.",
-   "en": "It began with a decision made in the shower, starting from myself. Unplanned, free of formal concerns. This painting is us: an output of the decayed, unresponsive, palliative souls and bodies beneath what we show."
-  },
-  "grp": 3,
-  "img": [
-   "gorunenin-altinda-1",
-   "gorunenin-altinda-2"
-  ]
- },
- {
-  "id": "urkek-bir-yabani",
-  "year": 2025,
-  "cat": "painting",
-  "section": "works",
-  "title": "Ürkek Bir Yabani",
-  "en": "A Timid Wild One",
-  "medium": {
-   "tr": "Yağlı boya ve pastel",
-   "en": "Oil and pastel"
-  },
-  "size": "100 × 70 cm",
-  "aka": "2A kataloğunda: Otopsi Esnasında (2024)",
-  "text": {
-   "tr": "Bir korkak yabaninin tekinsiz bir mekânda kendine yaptığı otopsinin görüntüsü.",
-   "en": "The image of an autopsy a timid wild one performs on itself in an uncanny space."
-  },
-  "grp": 3,
-  "img": [
-   "urkek-bir-yabani-1",
-   "urkek-bir-yabani-2"
-  ]
- },
- {
-  "id": "yanlislikla",
-  "year": 2025,
-  "cat": "painting",
-  "section": "works",
-  "title": "Yanlışıkla",
-  "en": "By Mistake",
-  "medium": {
-   "tr": "Yağlı boya",
-   "en": "Oil paint"
-  },
-  "size": "100 × 70 cm",
-  "aka": "Portfolyo 2025: İsimsiz; 2A kataloğunda: Sevgi Eksikliği",
-  "text": {
-   "tr": "Yanlışıkla hayata gelmiş çocuklar, yanlışıkla büyümeye çalıştılar.",
-   "en": "Children who came into life by mistake tried to grow up by mistake."
-  },
-  "grp": 3,
-  "img": [
-   "yanlislikla-1",
-   "yanlislikla-2"
-  ]
- },
- {
   "id": "o-la-la-la-la",
   "year": 2025,
   "cat": "painting",
@@ -645,20 +627,21 @@ window.WORKS = [
   ]
  },
  {
-  "id": "korkma",
-  "year": 2025,
-  "cat": "drawing",
+  "id": "geldim",
+  "year": 2024,
+  "cat": "painting",
   "section": "works",
-  "title": "Korkma",
-  "en": "Fear Not",
+  "title": "Geldim",
+  "en": "I'm Here Now",
   "medium": {
-   "tr": "Kâğıt üzerine kömür",
-   "en": "Charcoal on paper"
+   "tr": "Toz pastel",
+   "en": "Soft pastel"
   },
-  "size": "70 × 100 cm",
-  "grp": 9,
+  "size": "35 × 25 cm",
+  "aka": "Portfolyo 2025: 30×20",
+  "grp": 3,
   "img": [
-   "korkma-1"
+   "geldim-1"
   ]
  },
  {
@@ -680,6 +663,23 @@ window.WORKS = [
   ]
  },
  {
+  "id": "korkma",
+  "year": 2025,
+  "cat": "drawing",
+  "section": "works",
+  "title": "Korkma",
+  "en": "Fear Not",
+  "medium": {
+   "tr": "Kâğıt üzerine kömür",
+   "en": "Charcoal on paper"
+  },
+  "size": "70 × 100 cm",
+  "grp": 5,
+  "img": [
+   "korkma-1"
+  ]
+ },
+ {
   "id": "isimsiz-kirmizi-zemin-cocuk",
   "year": 2025,
   "cat": "painting",
@@ -696,7 +696,7 @@ window.WORKS = [
   "cat": "painting",
   "section": "works",
   "check": "künye",
-  "grp": 3,
+  "grp": 7,
   "img": [
    "isimsiz-sari-kazak-1"
   ]
@@ -797,20 +797,6 @@ window.WORKS = [
   "img": [
    "beyaz-yakali-bulanik-1",
    "beyaz-yakali-bulanik-2"
-  ]
- },
- {
-  "id": "ilk-gecis-2024-a",
-  "year": 2024,
-  "cat": "painting",
-  "section": "works",
-  "grp": 11,
-  "medium": {
-   "tr": "Bulanıklığa ilk geçiş, Ekim 2024",
-   "en": "First move towards blur, October 2024"
-  },
-  "img": [
-   "p-ilk-gecis-2024-a"
   ]
  },
  {
