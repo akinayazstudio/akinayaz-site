@@ -16,10 +16,10 @@ body{font:400 15px/1.4 "Inter",Helvetica,Arial,sans-serif;-webkit-font-smoothing
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 
 /* kapı görüntüsü: başta bulanık ve karanlık */
-.door{position:fixed;inset:0;background:#000 center/cover no-repeat;
-  filter:blur(22px) brightness(.42) saturate(.7);transform:scale(1.12);
+.door{position:fixed;inset:0;background:#000 center/auto 100% no-repeat;
+  filter:blur(20px) brightness(.75) saturate(.8);transform:scale(1.12);
   transition:filter 4.2s cubic-bezier(.3,.1,.2,1),transform 6s cubic-bezier(.25,.1,.2,1)}
-body.walk .door{filter:blur(0) brightness(.82) saturate(.85);transform:scale(1.0)}
+body.walk .door{filter:blur(0) brightness(1) saturate(1);transform:scale(1.0)}
 
 /* ad: ince, sakin; altında küçük "Yürü" */
 .name{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,48px);z-index:2;padding:0 24px;text-align:center}
@@ -30,6 +30,7 @@ body.walk .door{filter:blur(0) brightness(.82) saturate(.85);transform:scale(1.0
 body.walk .name h1{opacity:0;letter-spacing:.32em}
 body.walk .go{opacity:0;pointer-events:none}
 
+@media (max-aspect-ratio:4/5){.door{background-size:cover}}
 @media (max-width:700px){.name h1{font-size:min(9.5vw,9vh);letter-spacing:.16em;padding-left:.16em}}
 @media (prefers-reduced-motion:reduce){.door,.name h1,.go{transition-duration:.01s}}
 </style>
@@ -42,7 +43,7 @@ body.walk .go{opacity:0;pointer-events:none}
 <script>
 (function () {
   /* Kapı görseli: fotoğraf gelince yalnızca bu satır değişecek (assets/w/bina-kapi.jpg gibi). */
-  var DOOR = "assets/w/bina-kapi-gecici.svg";
+  var DOOR = "assets/w/bina-kapi.jpg";
   document.getElementById("door").style.backgroundImage = "url('" + DOOR + "')";
   function walk() { document.body.classList.add("walk"); }
   document.getElementById("go").addEventListener("click", walk);
