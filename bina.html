@@ -7,43 +7,355 @@
 <title>Akın Ayaz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
-/* Bina — giriş: kapalı ana kapı, önünde ad. "Yürü" deyince ad çekilir, kapı netleşir. */
+/* BİNA — dışarıda kapalı kapı; içeride siyah-beyaz bir apartman. Yaklaştığın nesne renklenir. */
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
 body{font:400 15px/1.4 "Inter",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:root{--ease:cubic-bezier(.3,.1,.2,1)}
 
-/* kapı görüntüsü: başta bulanık ve karanlık */
+/* ---------- dış: kapı ---------- */
+#outside{position:fixed;inset:0;transition:opacity 1.4s var(--ease),filter 1.4s var(--ease),transform 1.6s var(--ease)}
 .door{position:fixed;inset:0;background:#000 url("assets/w/bina-kapi.jpg?v=3") center/cover no-repeat;
   filter:blur(18px) brightness(.8);transform:scale(1.12);
-  transition:filter 4.2s cubic-bezier(.3,.1,.2,1),transform 6s cubic-bezier(.25,.1,.2,1)}
+  transition:filter 4.2s var(--ease),transform 6s cubic-bezier(.25,.1,.2,1)}
 body.walk .door{filter:blur(0) brightness(1);transform:scale(1.0)}
-
-/* ad: ince, sakin; altında küçük "Yürü" */
-.name{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,48px);z-index:2;padding:0 24px;text-align:center}
+.name{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,48px);z-index:2;padding:0 24px;text-align:center;pointer-events:none}
 .name h1{margin:0;font:300 min(6.4vw,11vh)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;padding-left:.22em;
-  transition:opacity 2.4s cubic-bezier(.4,0,.2,1),letter-spacing 3.2s cubic-bezier(.3,.1,.2,1)}
-.go{font:300 12px/1 "Inter",sans-serif;letter-spacing:.32em;text-transform:uppercase;padding:10px 0 8px .32em;color:rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.4);transition:color .4s,border-color .4s,opacity 1.2s}
-.go:hover{color:#fff;border-color:#fff}
+  transition:opacity 2.4s cubic-bezier(.4,0,.2,1),letter-spacing 3.2s var(--ease)}
+.cmd{pointer-events:auto;font:300 12px/1 "Inter",sans-serif;letter-spacing:.32em;text-transform:uppercase;padding:10px 0 8px .32em;color:rgba(255,255,255,.78);border-bottom:1px solid rgba(255,255,255,.4);transition:color .4s,border-color .4s,opacity 1.2s}
+.cmd:hover{color:#fff;border-color:#fff}
 body.walk .name h1{opacity:0;letter-spacing:.32em}
-body.walk .go{opacity:0;pointer-events:none}
+body.walk #go{opacity:0;pointer-events:none}
+#enter{position:fixed;left:50%;bottom:9vh;transform:translateX(-50%);z-index:3;opacity:0;pointer-events:none;transition:opacity 1.6s var(--ease) 3.2s}
+body.walk #enter{opacity:1;pointer-events:auto}
+body.walk .door{cursor:pointer}
+body.inside #outside{opacity:0;filter:blur(14px);transform:scale(1.25);pointer-events:none}
 
-@media (max-width:700px){.name h1{font-size:min(9.5vw,9vh);letter-spacing:.16em;padding-left:.16em}}
-@media (prefers-reduced-motion:reduce){.door,.name h1,.go{transition-duration:.01s}}
+/* ---------- iç: sahneler ---------- */
+#world{position:fixed;inset:0;opacity:0;pointer-events:none;transition:opacity 1.2s var(--ease) .5s}
+body.inside #world{opacity:1;pointer-events:auto}
+#stage{position:absolute;inset:0;transition:opacity .9s var(--ease),filter .9s var(--ease),transform 1.1s var(--ease)}
+#stage.leave{opacity:0;filter:blur(12px);transform:scale(1.3)}
+#stage.arrive{opacity:0;filter:blur(10px);transform:scale(1.05);transition:none}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.base{transition:filter 1.2s var(--ease)}
+body.dark .base{filter:url(#gray) brightness(.32)}
+.spot .col{opacity:0;transition:opacity .7s var(--ease)}
+.spot.on .col,.spot.flash .col{opacity:1}
+.spot .hit{fill:transparent;cursor:pointer}
+.spot.mute .hit{cursor:default}
+body.dark .spot .col{filter:brightness(.55)}
+
+/* etiket imleci izler */
+#tip{position:fixed;z-index:20;pointer-events:none;font:300 12px/1.2 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;
+  background:rgba(0,0,0,.55);padding:7px 10px 6px;opacity:0;transform:translate(14px,14px);transition:opacity .25s;white-space:nowrap;backdrop-filter:blur(4px)}
+#tip.on{opacity:1}
+
+/* alt çubuk: nerede olduğun + yön + posta kutuları */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;align-items:center;gap:22px;padding:18px clamp(16px,2.4vw,36px);
+  font:300 11px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72);
+  background:linear-gradient(to top,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.bar button{letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.72);transition:color .3s}
+.bar button:hover{color:#fff}
+.bar .where{color:#fff}
+.bar .sp{flex:1}
+#back[hidden],#turn[hidden]{display:none}
+
+/* kâğıt: beyan, biyografi, özgeçmiş */
+.veil{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:4vh 4vw;opacity:0;pointer-events:none;transition:opacity .6s var(--ease)}
+.veil.open{opacity:1;pointer-events:auto}
+.paper{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:#ebe8e1;color:#1d1c1a;padding:clamp(28px,5vw,56px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(18px) rotate(-.4deg);transition:transform .7s var(--ease)}
+.veil.open .paper{transform:none}
+.paper .hd{font:400 11px/1 "Inter",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#6e6a62;border-bottom:1px solid #c9c4b8;padding-bottom:14px;margin-bottom:26px}
+.paper h2{margin:0 0 22px;font:300 34px/1.05 "Cormorant Garamond",Georgia,serif}
+.paper p{margin:0 0 14px;font:300 15px/1.65 "Inter",sans-serif}
+.paper h3{margin:26px 0 10px;font:400 11px/1 "Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#6e6a62}
+.paper ul{list-style:none;margin:0;padding:0}
+.paper li{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:7px 0;border-top:1px solid #d8d3c8;font:300 14px/1.45 "Inter",sans-serif}
+.paper li b{font-weight:400;color:#6e6a62}
+.paper .x{position:absolute;top:18px;right:20px;color:#6e6a62;font-size:12px;letter-spacing:.2em;text-transform:uppercase}
+.paper .sig{margin-top:30px;font:italic 300 22px/1 "Cormorant Garamond",serif;color:#3b3934}
+
+/* gözetleme deliği */
+#peep{background:#000}
+#peep .hole{position:relative;width:min(64vmin,560px);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #111,inset 0 0 60px 20px rgba(0,0,0,.9);background:#050505}
+#peep img{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(10px);opacity:0;transition:filter 1.8s var(--ease),opacity 1s var(--ease);animation:drift 14s ease-in-out infinite alternate}
+#peep img.in{filter:none;opacity:1}
+@keyframes drift{from{transform:translate(-2%,-1.5%) scale(1)}to{transform:translate(2%,1.5%) scale(1.04)}}
+#peep .cap{position:absolute;left:0;right:0;bottom:7vh;text-align:center;font:300 12px/1.4 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+#peep .x{position:absolute;top:22px;right:26px;font:300 11px/1 "Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+
+/* posta kutuları menüsü */
+#boxes .list{width:min(460px,100%);background:#12110f;color:#e9e6df;padding:34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#boxes h2{margin:0 0 20px;font:300 28px/1 "Cormorant Garamond",serif}
+#boxes a,#boxes button{display:grid;grid-template-columns:46px 1fr;gap:10px;width:100%;text-align:left;text-decoration:none;padding:11px 0;border-top:1px solid #2a2824;font:300 14px/1.2 "Inter",sans-serif;color:#e9e6df}
+#boxes a:hover,#boxes button:hover{color:#fff;background:linear-gradient(90deg,rgba(255,255,255,.04),transparent)}
+#boxes .n{color:#8a857b;font-size:12px;letter-spacing:.12em}
+#boxes .sub{margin:20px 0 6px;font:400 10px/1 "Inter",sans-serif;letter-spacing:.26em;text-transform:uppercase;color:#8a857b}
+
+@media (max-width:700px){
+  .name h1{font-size:min(9.5vw,9vh);letter-spacing:.16em;padding-left:.16em}
+  .bar{gap:14px;font-size:10px}
+  .bar .where{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:.01s!important;animation:none!important}}
 </style>
 </head>
 <body>
-<div class="door" id="door"></div>
 
-<div class="name"><h1>Akın Ayaz</h1><button type="button" class="go" id="go">Yürü</button></div>
+<!-- DIŞARISI -->
+<div id="outside">
+  <div class="door" id="door"></div>
+  <div class="name"><h1>Akın Ayaz</h1><button type="button" class="cmd" id="go">Yürü</button></div>
+  <button type="button" class="cmd" id="enter">İçeri gir</button>
+</div>
 
+<!-- İÇERİSİ -->
+<div id="world" aria-live="polite">
+  <div id="stage"></div>
+  <div class="bar">
+    <button type="button" id="back">← Geri</button>
+    <span class="where" id="where"></span>
+    <button type="button" id="turn" hidden></button>
+    <span class="sp"></span>
+    <button type="button" id="light">Işık</button>
+    <button type="button" id="boxbtn">Posta kutuları</button>
+  </div>
+</div>
+<div id="tip"></div>
+
+<div class="veil" id="paperv"><div class="paper" id="paper"></div></div>
+<div class="veil" id="peep"><button type="button" class="x" data-close>Kapat</button><div class="hole" id="hole"></div><div class="cap" id="pcap"></div></div>
+<div class="veil" id="boxes"><div class="list" id="blist"></div></div>
+
+<script src="assets/data.js?v=8"></script>
 <script>
 (function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var W = 2400, H = 1350;
+  var SITE = "index.html#";
+
+  /* ---------- posta kutuları: bütün sitenin menüsü ---------- */
+  var BOXES = [
+    { n: 5, label: "Resim", href: SITE + "resim" },
+    { n: 6, label: "Fotoğraf", href: SITE + "fotograf" },
+    { n: 7, label: "Video", href: SITE + "video" },
+    { n: 8, label: "Sergiler", href: SITE + "sergiler" },
+    { n: 9, label: "Atölye", href: SITE + "atolye" },
+    { n: 10, label: "Hakkında", paper: "cv" },
+    { n: 11, label: "Arşiv", href: SITE + "arsiv" },
+    { n: 4, label: "Akın Ayaz · mektup bırak", href: "mailto:akinayazstudio@gmail.com" }
+  ];
+
+  /* koridordaki kutuların yeri (perspektif: üst ve alt kenar doğrusal) */
+  function box(x0, x1) {
+    var top = function (x) { return 285 - (x - 1570) * .48; }, bot = function (x) { return 460 + (x - 1570) * .059; };
+    return [[x0, top(x0)], [x1, top(x1)], [x1, bot(x1)], [x0, bot(x0)]];
+  }
+  var BX = { 14: [1565, 1590], 13: [1591, 1615], 12: [1616, 1640], 11: [1641, 1670], 10: [1675, 1726], 9: [1730, 1796], 8: [1800, 1872], 7: [1880, 1960], 6: [1962, 2076], 5: [2080, 2272], 4: [2335, 2400] };
+
+  /* ---------- sahneler ---------- */
+  var SC = {
+    giris: { name: "Giriş", img: "assets/w/ic-giris.jpg", turn: { to: "sol", label: "Sola dön" }, spots: [
+      { label: "İçeri", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
+      { label: "Lamba", poly: [[805, 265], [965, 265], [965, 372], [805, 372]], light: true },
+      { label: "Camın ardı", poly: [[110, 450], [570, 450], [570, 1085], [110, 1085]], go: "hol" }
+    ] },
+    sol: { name: "Giriş · sol duvar", img: "assets/w/ic-sol.jpg", turn: { to: "giris", label: "Sağa dön" }, spots: [
+      { label: "Şalter", poly: [[800, 75], [1085, 75], [1085, 300], [800, 300]], light: true },
+      { label: "Sanatçı beyanı", poly: [[1192, 408], [1348, 408], [1348, 598], [1192, 598]], paper: "beyan" },
+      { label: "Biyografi", poly: [[1368, 402], [1492, 402], [1492, 568], [1368, 568]], paper: "bio" },
+      { label: "Hole geç", poly: [[1660, 150], [2400, 0], [2400, 1350], [1660, 1250]], go: "hol" },
+      { label: "Dışarı", poly: [[0, 0], [470, 0], [560, 1350], [0, 1350]], out: true }
+    ] },
+    hol: { name: "Hol", img: "assets/w/ic-hol.jpg", spots: [
+      { label: "Sayaç delikleri · bak", poly: [[0, 290], [440, 330], [470, 905], [0, 925]], peep: true },
+      { label: "Bodrum · Arşiv", poly: [[600, 312], [1012, 352], [1100, 1110], [790, 1292]], href: SITE + "arsiv" },
+      { label: "Eğitim", poly: [[1113, 356], [1247, 356], [1247, 487], [1113, 487]], paper: "egitim" },
+      { label: "Apartman yönetimi · özgeçmiş", poly: [[1260, 238], [1642, 238], [1642, 557], [1260, 557]], paper: "cv" },
+      { label: "Koridor", poly: [[1700, 100], [2400, 40], [2400, 1350], [1700, 1300]], go: "koridor" }
+    ] },
+    koridor: { name: "Koridor", img: "assets/w/ic-koridor.jpg", spots: [
+      { label: "Apartman yönetimi · özgeçmiş", poly: [[60, 190], [662, 190], [662, 562], [60, 562]], paper: "cv" },
+      { label: "Merdiven · yukarıdaki daireler", poly: [[1030, 372], [1342, 372], [1342, 802], [1030, 802]], href: SITE + "resim" },
+      { label: "Karanlık oda · Video", poly: [[1448, 292], [1508, 272], [1508, 962], [1448, 932]], href: SITE + "video" }
+    ] }
+  };
+  Object.keys(BX).forEach(function (k) {
+    var n = +k, b = BOXES.filter(function (x) { return x.n === n; })[0];
+    var s = { poly: box(BX[k][0], BX[k][1]) };
+    if (b) { s.label = "Daire " + n + " · " + b.label; if (b.href) s.href = b.href; if (b.paper) s.paper = b.paper; }
+    else { s.label = "Daire " + n + " · boş"; s.mute = true; }
+    SC.koridor.spots.push(s);
+  });
+
+  /* ---------- kâğıtlar ---------- */
+  var PAPERS = {
+    beyan: '<div class="hd">Bina yönetmeliği · madde 1</div><h2>Sanatçı beyanı</h2>' +
+      "<p>Pratiğim resim, fotoğraf, video ve yerleştirme arasında, sezgisel ve araştırmacı bir süreçle şekilleniyor. Algının kırılganlaştığı, tanıdık olanın netliğini yitirdiği anlarla ilgileniyorum.</p>" +
+      "<p>Son yıllarda imgeyi bulanıklaştırmaya odaklanıyorum. Bunu yalnızca görsel bir tercih olarak değil, görmeye ve tanımaya duyulan güveni kesintiye uğratan bir yöntem olarak görüyorum. Figür ne tamamen görünür ne de bütünüyle kaybolur; bir eşik hâlinde kalır.</p>" +
+      "<p>Fotoğraf ve video bu pratiğin ayrılmaz parçası. Yıllardır çektiğim fotoğraflar bir arşive dönüştü: buzlu camın, perdenin, karşı ışığın ardında kaybolan figürler, gündelik nesnelerin gözden kaçan ayrıntıları. Açık anlatılar kurmak yerine izleyiciyi kısa bir süreliğine emin olamadığı bir alanda tutmayı önemsiyorum.</p>",
+    bio: '<div class="hd">Bina yönetmeliği · madde 2</div><h2>Biyografi</h2>' +
+      "<p>1999 yılında Ankara'da doğan Akın Ayaz, Eskişehir'de yaşıyor ve çalışıyor. Bilkent Üniversitesi Bileşik Sanatlar'da, ardından Anadolu Üniversitesi Güzel Sanatlar Fakültesi Heykel Bölümü'nde eğitim aldı.</p>" +
+      "<p>Resim, fotoğraf, video ve yerleştirme arasında çalışıyor. 2021–2026 yılları arasında Eskişehir'de Co-Operative Art kolektifini yürüttü.</p>",
+    egitim: '<div class="hd">Belge</div><h2>Eğitim</h2><ul>' +
+      "<li><b>2021–</b><span>Anadolu Üniversitesi Güzel Sanatlar Fakültesi, Heykel Bölümü, Eskişehir</span></li>" +
+      "<li><b>2019–21</b><span>Bilkent Üniversitesi, Bileşik Sanatlar, Ankara</span></li></ul>" +
+      "<h3>Programlar</h3><ul><li><b>2025</b><span>Bir Bağ Meselesi — BozcaadaGathering sanatçı programı, Bozcaada</span></li>" +
+      "<li><b>2024</b><span>ALAN PA Genç Sanatçı Misafir Programı, İzmir</span></li></ul>",
+    cv: '<div class="hd">Apartman yönetimi</div><h2>Yönetici: Akın Ayaz</h2>' +
+      "<h3>Kişisel sergi</h3><ul><li><b>2025</b><span>2A Sınıfından — Fikret Otyam Sanat Merkezi, Ankara</span></li></ul>" +
+      "<h3>Seçili karma sergiler</h3><ul>" +
+      "<li><b>2026</b><span>Anna Laudel Open Call seçkisi, Banyodaki Fil Dişi serisi — İstanbul</span></li>" +
+      "<li><b>2026</b><span>Çocuk Olmanın Şarkısı — Fikret Otyam Sanat Merkezi, Ankara</span></li>" +
+      "<li><b>2025</b><span>Soil To Surface — The Dreaming Seed, Barın Han, İstanbul</span></li>" +
+      "<li><b>2024</b><span>Lokal01 — Eldem Sanat Alanı, Eskişehir</span></li>" +
+      "<li><b>2024</b><span>Şey ve Bel Altı — Co-Operative Art, Eskişehir</span></li>" +
+      "<li><b>2023</b><span>Sonsuzluğun İzinde — EKAV-ARTIST Yeni Jenerasyon, Ekavart Gallery</span></li>" +
+      "<li><b>2022</b><span>Rotasyon Sergisi — Darağaç Kolektif, İzmir</span></li>" +
+      "<li><b>2022</b><span>ARA — Co-Operative Art, Eskişehir</span></li>" +
+      "<li><b>2021</b><span>Erdemir Çelik ve Yaşam Heykel Yarışması Sergisi — Tophane-i Amire, İstanbul</span></li></ul>" +
+      "<h3>İletişim</h3><ul><li><b>E-posta</b><span><a href=\"mailto:akinayazstudio@gmail.com\">akinayazstudio@gmail.com</a></span></li>" +
+      "<li><b>Telefon</b><span>+90 546 623 19 99</span></li>" +
+      "<li><b>Instagram</b><span><a href=\"https://instagram.com/akinaayaz\" target=\"_blank\" rel=\"noopener\">@akinaayaz</a></span></li></ul>" +
+      '<div class="sig">Yönetim</div>'
+  };
+
+  /* ---------- çizim ---------- */
+  var NS = "http://www.w3.org/2000/svg", cur = null, hist = [], tip = $("#tip");
+  function el(n, a) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); return e; }
+  function pts(p) { return p.map(function (q) { return q[0] + "," + q[1]; }).join(" "); }
+
+  function build(key) {
+    var sc = SC[key], svg = el("svg", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "xMidYMid slice" });
+    var defs = el("defs", {});
+    var f = el("filter", { id: "gray", "color-interpolation-filters": "sRGB" });
+    f.appendChild(el("feColorMatrix", { type: "saturate", values: "0" }));
+    var ct = el("feComponentTransfer", {});
+    ["R", "G", "B"].forEach(function (c) { ct.appendChild(el("feFunc" + c, { type: "linear", slope: "1.08", intercept: "-0.06" })); });
+    f.appendChild(ct); defs.appendChild(f); svg.appendChild(defs);
+    svg.appendChild(el("image", { href: sc.img, x: 0, y: 0, width: W, height: H, class: "base", filter: "url(#gray)", preserveAspectRatio: "none" }));
+    sc.spots.forEach(function (s, i) {
+      var g = el("g", { class: "spot" + (s.mute ? " mute" : "") }), id = "c-" + key + "-" + i;
+      var cp = el("clipPath", { id: id }); cp.appendChild(el("polygon", { points: pts(s.poly) })); defs.appendChild(cp);
+      g.appendChild(el("image", { href: sc.img, x: 0, y: 0, width: W, height: H, class: "col", "clip-path": "url(#" + id + ")", preserveAspectRatio: "none" }));
+      var hit = el("polygon", { points: pts(s.poly), class: "hit" });
+      if (!s.mute) { hit.setAttribute("tabindex", "0"); hit.setAttribute("role", "button"); }
+      hit.setAttribute("aria-label", s.label);
+      g.appendChild(hit);
+      g.addEventListener("pointerenter", function (e) { g.classList.add("on"); tip.textContent = s.label; tip.classList.add("on"); });
+      g.addEventListener("pointerleave", function () { g.classList.remove("on"); tip.classList.remove("on"); });
+      hit.addEventListener("click", function (e) { act(s, e); });
+      hit.addEventListener("keydown", function (e) { if (e.key === "Enter") act(s, e); });
+      svg.appendChild(g);
+    });
+    return svg;
+  }
+
+  function show(key, origin, push) {
+    var stage = $("#stage");
+    if (push !== false && cur) hist.push(cur);
+    var swap = function () {
+      stage.innerHTML = ""; stage.appendChild(build(key)); cur = key;
+      var sc = SC[key];
+      $("#where").textContent = sc.name;
+      $("#back").hidden = false;
+      var t = $("#turn"); if (sc.turn) { t.hidden = false; t.textContent = sc.turn.label + " →"; t.onclick = function () { show(sc.turn.to); }; } else t.hidden = true;
+      stage.classList.remove("leave"); stage.classList.add("arrive"); stage.style.transformOrigin = "";
+      void stage.offsetWidth; stage.classList.remove("arrive");
+      // girince tıklanabilir nesneler bir an renklenir: neye dokunulacağını öğretir
+      var spots = stage.querySelectorAll(".spot:not(.mute)");
+      setTimeout(function () { spots.forEach(function (s) { s.classList.add("flash"); }); }, 700);
+      setTimeout(function () { spots.forEach(function (s) { s.classList.remove("flash"); }); }, 2100);
+    };
+    if (!stage.firstChild) return swap();
+    if (origin) stage.style.transformOrigin = origin.x + "px " + origin.y + "px";
+    stage.classList.add("leave"); tip.classList.remove("on");
+    setTimeout(swap, 850);
+  }
+
+  function act(s, e) {
+    if (s.mute) return;
+    var o = e && e.clientX ? { x: e.clientX, y: e.clientY } : null;
+    if (s.go) return show(s.go, o);
+    if (s.paper) return openPaper(s.paper);
+    if (s.peep) return openPeep();
+    if (s.light) return document.body.classList.toggle("dark");
+    if (s.out) return goOut();
+    if (s.href) {
+      if (s.href.indexOf("mailto:") === 0) { location.href = s.href; return; }
+      var stage = $("#stage"); if (o) stage.style.transformOrigin = o.x + "px " + o.y + "px";
+      stage.classList.add("leave"); setTimeout(function () { location.href = s.href; }, 800);
+    }
+  }
+
+  /* ---------- açılır katmanlar ---------- */
+  function openV(v) { v.classList.add("open"); }
+  function closeAll() { document.querySelectorAll(".veil.open").forEach(function (v) { v.classList.remove("open"); }); }
+  function openPaper(k) {
+    $("#paper").innerHTML = '<button type="button" class="x" data-close>Kapat</button>' + PAPERS[k];
+    $("#paper").scrollTop = 0; openV($("#paperv"));
+  }
+  document.querySelectorAll(".veil").forEach(function (v) {
+    v.addEventListener("click", function (e) { if (e.target === v || e.target.hasAttribute("data-close")) closeAll(); });
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
+
+  /* gözetleme deliği: son dönem işlerden biri, deliğin ardında bulanıktan nete */
+  var WORKS = (window.WORKS || []).filter(function (w) { return w.section === "works" && [13, 1, 2].indexOf(w.grp) >= 0 && w.img && w.img.length; });
+  var pi = Math.floor(Math.random() * Math.max(1, WORKS.length));
+  function peepNext() {
+    if (!WORKS.length) return;
+    var w = WORKS[pi % WORKS.length]; pi++;
+    var img = new Image(); img.alt = w.title || "İsimsiz";
+    img.onload = function () { var h = $("#hole"); h.innerHTML = ""; h.appendChild(img); requestAnimationFrame(function () { requestAnimationFrame(function () { img.classList.add("in"); }); }); };
+    img.src = "assets/w/" + w.img[0] + ".jpg";
+    $("#pcap").textContent = (w.title || "İsimsiz") + " · " + w.year + " — başka bir delik için tıkla";
+  }
+  function openPeep() { peepNext(); openV($("#peep")); }
+  $("#hole").addEventListener("click", peepNext);
+
+  /* posta kutuları menüsü */
+  var bl = '<h2>Posta kutuları</h2>';
+  BOXES.forEach(function (b) {
+    bl += b.paper ? '<button type="button" data-paper="' + b.paper + '"><span class="n">' + b.n + "</span><span>" + b.label + "</span></button>"
+      : '<a href="' + b.href + '"><span class="n">' + b.n + "</span><span>" + b.label + "</span></a>";
+  });
+  bl += '<div class="sub">Binada</div>';
+  [["giris", "Giriş"], ["sol", "Giriş · sol duvar"], ["hol", "Hol"], ["koridor", "Koridor"]].forEach(function (s) {
+    bl += '<button type="button" data-go="' + s[0] + '"><span class="n">→</span><span>' + s[1] + "</span></button>";
+  });
+  $("#blist").innerHTML = bl;
+  $("#blist").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-go],[data-paper]"); if (!b) return;
+    closeAll();
+    if (b.dataset.go) { if (!document.body.classList.contains("inside")) enter(); setTimeout(function () { show(b.dataset.go); }, 50); }
+    if (b.dataset.paper) setTimeout(function () { openPaper(b.dataset.paper); }, 300);
+  });
+  $("#boxbtn").addEventListener("click", function () { openV($("#boxes")); });
+  $("#light").addEventListener("click", function () { document.body.classList.toggle("dark"); });
+  $("#back").addEventListener("click", function () { if (hist.length) show(hist.pop(), null, false); else goOut(); });
+
+  /* etiket imleci izlesin */
+  addEventListener("pointermove", function (e) { tip.style.left = e.clientX + "px"; tip.style.top = e.clientY + "px"; });
+
+  /* ---------- dışarısı ---------- */
   function walk() { document.body.classList.add("walk"); }
-  document.getElementById("go").addEventListener("click", walk);
-  document.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") walk(); });
+  function enter() { if (document.body.classList.contains("inside")) return; document.body.classList.add("inside"); hist = []; show("giris", null, false); }
+  function goOut() { document.body.classList.remove("inside", "dark"); closeAll(); }
+  $("#go").addEventListener("click", walk);
+  $("#enter").addEventListener("click", enter);
+  $("#door").addEventListener("click", function () { if (document.body.classList.contains("walk")) enter(); });
+  document.addEventListener("keydown", function (e) {
+    if (document.body.classList.contains("inside") || document.querySelector(".veil.open")) return;
+    if (e.key === "Enter" || e.key === " ") { if (document.body.classList.contains("walk")) enter(); else walk(); }
+  });
 })();
 </script>
 </body>
