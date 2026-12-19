@@ -215,10 +215,6 @@ window.SERGILER = [
   "work": "araf"
  },
  {
-  "id": "the-ivory-has-grown",
-  "work": "the-ivory-has-grown"
- },
- {
   "id": "co-operative",
   "work": "co-operative"
  },
@@ -229,23 +225,5 @@ window.SERGILER = [
  {
   "id": "suno-sarkilari",
   "work": "suno-sarkilari"
- },
- {
-  "id": "video-isleri-2025",
-  "year": 2025,
-  "title": {
-   "tr": "Video işleri",
-   "en": "Video works"
-  },
-  "kind": {
-   "tr": "Video",
-   "en": "Video"
-  },
-  "works": [
-   "video-2025-1",
-   "untitled-video-2025",
-   "tan",
-   "video-2025-4"
-  ]
  }
 ];

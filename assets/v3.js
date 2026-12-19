@@ -67,7 +67,8 @@
     var a = Math.min.apply(null, ys), b = Math.max.apply(null, ys); return a === b ? String(a) : a + "–" + b;
   }
 
-  var ROUTES = ["resim", "fotograf", "sergiler", "arsiv", "atolye", "hakkinda"];
+  var ROUTES = ["resim", "fotograf", "video", "sergiler", "atolye", "hakkinda", "arsiv"];
+  var HERO = "lades"; /* giriş sayfasındaki tek eser: data.js'teki id */
   var SERG = (window.SERGILER || []).slice();
 
   /* ---------- üst menü ---------- */
@@ -77,19 +78,11 @@
   $("#menu-btn").addEventListener("click", function () { document.body.classList.toggle("menu-open"); });
 
   /* ---------- giriş: sade bölüm listesi ---------- */
-  function renderHomeIndex() {
-    $("#home-index").innerHTML = ROUTES.map(function (r, i) {
-      var c = homeCount(r);
-      return '<a href="#' + r + '"><span class="n">' + pad(i + 1) + '</span><span class="t">' + esc(t(r)) + '</span><span class="c">' + esc(c) + "</span></a>";
-    }).join("");
+  function renderHome() {
+    var w = byId[HERO]; if (!w || !w.img) return;
+    $("#home-hero").innerHTML = '<a class="hero tile" href="#resim"><div class="ph"><img alt="' + esc(title(w)) + '" src="' + src(w.img[0]) + '"></div></a>' +
+      '<p class="hero-cap">' + esc(title(w)) + ", " + esc(w.year) + "</p>";
   }
-  function homeCount(r) {
-    if (r === "resim") return WORKS.filter(function (w) { return CURRENT.indexOf(w.grp) >= 0; }).length + " " + t("works");
-    if (r === "arsiv") return WORKS.filter(function (w) { return CURRENT.indexOf(w.grp) < 0; }).length + " " + t("works");
-    if (r === "sergiler") return SERG.length ? String(SERG.length) : "";
-    return "";
-  }
-
   /* ---------- katalog parçaları ---------- */
   var LISTS = {}; // lightbox gezinmesi için: liste adı -> eser dizisi
   function tile(w, listKey, opts) {
@@ -153,6 +146,16 @@
     LISTS.fotograf = [];
     $("#p-fotograf").innerHTML = headHTML("fotograf");
   }
+  /* ---------- video: her iş büyük oynatıcıyla, altında yalnızca adı ---------- */
+  function renderVideo() {
+    var list = PROJ.filter(function (w) { return w.sub === "video"; }).sort(function (a, b) { return b.year - a.year || (a.vno || 0) - (b.vno || 0); });
+    $("#p-video").innerHTML = '<div class="vl">' + list.map(function (w) {
+      var h = "";
+      if (w.video) h += '<div class="sd-yt"><iframe src="https://www.youtube-nocookie.com/embed/' + w.video + '" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="' + esc(title(w)) + '"></iframe></div>';
+      (w.vfiles || []).forEach(function (v) { h += '<video controls playsinline preload="none" poster="assets/v/' + v.f + '.jpg" src="assets/v/' + v.f + '.mp4"></video>'; });
+      return '<section class="vl-i" id="v-' + w.id + '">' + h + '<p class="t">' + esc(title(w)) + "<span>" + esc(w.year) + "</span></p></section>";
+    }).join("") + "</div>";
+  }
   /* ---------- sergiler ve projeler: her kayıt bir başlık, içine girilir ---------- */
   function sTitle(e) { var w = e.work && byId[e.work]; return w ? title(w) : tx(e.title); }
   function sKind(e) {
@@ -180,7 +183,7 @@
     var e = sub && SERG.filter(function (x) { return x.id === sub; })[0];
     if (!e) {
       box.innerHTML = headHTML("sergiler") + '<div class="sl">' + sortedSerg().map(function (x) {
-        return '<a class="sl-row" href="#sergiler/' + x.id + '"><span class="y">' + esc(sYear(x)) + '</span><span class="t">' + esc(sTitle(x)) + '</span><span class="k">' + esc(sKind(x)) + "</span></a>";
+        return '<a class="sl-row" href="#sergiler/' + x.id + '"><span class="y">' + esc(sYear(x)) + '</span><span class="t">' + esc(sTitle(x)) + "</span></a>";
       }).join("") + "</div>";
       return;
     }
@@ -196,7 +199,7 @@
       '<div class="sd-info">' + info + "</div>" + body + "</div>";
   }
   function renderAll() {
-    renderResim(); renderArsiv(); renderFoto(); renderSergiler(sergSub);
+    renderResim(); renderArsiv(); renderFoto(); renderVideo(); renderSergiler(sergSub);
     $$(".tile").forEach(function (el) { var im = $("img", el); if (!im) return el.classList.add("in");
       if (im.complete && im.naturalWidth) el.classList.add("in"); else im.addEventListener("load", function () { el.classList.add("in"); }); });
     $$(".page-index").forEach(function (pg) {
@@ -319,8 +322,6 @@
       $$(".page").forEach(function (p) { p.classList.toggle("on", p.dataset.page === r); });
       document.body.classList.toggle("is-home", r === "home");
       window.scrollTo(0, 0);
-      var nx = r === "home" ? ROUTES[0] : ROUTES[(ROUTES.indexOf(r) + 1) % ROUTES.length];
-      $("#foot-next").href = "#" + nx; $("#foot-next").textContent = t("next_sec") + ": " + t(nx) + " →";
     }
     $$("#nav a").forEach(function (a) { a.classList.toggle("cur", a.dataset.r === r); });
     if (pendingAnchor) { var an = document.getElementById(pendingAnchor); pendingAnchor = ""; if (an) setTimeout(function () { an.scrollIntoView({ behavior: "smooth" }); }, 350); }
@@ -333,9 +334,8 @@
     try { localStorage.setItem("lang", l); } catch (e) {}
     $$("[data-i]").forEach(function (el) { if (T[l][el.dataset.i]) el.textContent = T[l][el.dataset.i]; });
     $$(".lang button").forEach(function (b) { b.classList.toggle("on", b.dataset.l === l); });
-    renderNav(); renderHomeIndex(); renderAll(); watchGroups();
+    renderNav(); renderHome(); renderAll(); watchGroups();
     $$("#nav a").forEach(function (a) { a.classList.toggle("cur", a.dataset.r === route); });
-    if (route) { var nx = route === "home" ? ROUTES[0] : ROUTES[(ROUTES.indexOf(route) + 1) % ROUTES.length]; $("#foot-next").textContent = t("next_sec") + ": " + t(nx) + " →"; }
   }
   $$(".lang button").forEach(function (b) { b.addEventListener("click", function () { setLang(b.dataset.l); }); });
 
