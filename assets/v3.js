@@ -29,14 +29,12 @@
       scroll: "Kaydır", close: "Kapat", prev: "Önceki", next: "Sonraki", grid: "Görsel", list: "Liste", untitled: "İsimsiz",
       studio_cap: "Atölye, Eskişehir", studio_note: "Eskişehir'deki atölye. Resimler, heykeller ve videolar burada başlıyor.",
       arsiv_note: "Bugüne gelirken: deformasyondan bulanıklığa geçiş, baskı denemeleri ve önceki dönem işler, tekniğe göre.",
-      fotograf_note: "Yıllardır çektiğim fotoğraflar bir arşive dönüştü: buzlu camın, perdenin, karşı ışığın ardında kaybolan figürler, gündelik nesnelerin gözden kaçan ayrıntıları. Hem kendi başına bir üretim alanı hem de resimlerimin doğrudan kaynağı.",
       projeler_note: "Mekâna özgü yerleştirmeler, video işleri ve Co-Operative Art kolektifiyle yapılanlar.",
-      sergiler_note: "Kişisel ve karma sergiler, rezidans ve sanatçı programları.",
       intro_k: "Son dönem resimler, 2026", intro_q: "Bir imge ne kadar silinir, örtülür ya da uzaklaştırılırsa hâlâ tanınır? Tanımanın bittiği, tekinsizliğin başladığı eşik nerede?",
       intro_m: "Tek renkli sprey boya ve toz pastel; perde, pencere gölgesi, figür.", intro_more: "Süren araştırma →",
       sub_install: "Mekâna özgü yerleştirmeler", sub_video: "Video işleri", sub_collective: "Kolektif", sub_proposal: "Öneriler", sub_text: "Metin ve ses",
       year: "Yıl", tech: "Teknik", size: "Ölçü", place: "Yer", other: "Diğer", photos: "fotoğraf", works: "iş", video: "Video",
-      next_sec: "Sonraki bölüm", home_line: "Görsel sanatçı, Eskişehir. Resim, fotoğraf, video ve yerleştirme."
+      next_sec: "Sonraki bölüm", k_install: "Yerleştirme", k_video: "Video", k_collective: "Kolektif", k_text: "Metin", k_sound: "Ses", home_line: "Görsel sanatçı, Eskişehir. Resim, fotoğraf, video ve yerleştirme."
     },
     en: {
       resim: "Painting", arsiv: "Archive", fotograf: "Photography", projeler: "Projects", atolye: "Studio", sergiler: "Exhibitions", hakkinda: "About",
@@ -45,14 +43,12 @@
       scroll: "Scroll", close: "Close", prev: "Previous", next: "Next", grid: "Images", list: "List", untitled: "Untitled",
       studio_cap: "Studio, Eskişehir", studio_note: "The studio in Eskişehir. Paintings, sculptures and videos begin here.",
       arsiv_note: "On the way here: the shift from deformation to blur, print trials and earlier work, grouped by technique.",
-      fotograf_note: "Over the years my photographs have become an archive: figures vanishing behind frosted glass, curtains and backlight, overlooked details of everyday objects. It is a field of work in its own right and a direct source for my paintings.",
       projeler_note: "Site-specific installations, video works, and work made with the Co-Operative Art collective.",
-      sergiler_note: "Solo and group exhibitions, residencies and artist programmes.",
       intro_k: "Recent paintings, 2026", intro_q: "How far can an image be erased, veiled or pushed away and still be recognised? Where is the threshold at which recognition ends and the uncanny begins?",
       intro_m: "Monochrome spray paint and soft pastel; curtain, window shadow, figure.", intro_more: "Ongoing research →",
       sub_install: "Site-specific installations", sub_video: "Video works", sub_collective: "Collective", sub_proposal: "Proposals", sub_text: "Text & sound",
       year: "Year", tech: "Medium", size: "Size", place: "Place", other: "Other", photos: "photographs", works: "works", video: "Video",
-      next_sec: "Next section", home_line: "Visual artist, Eskişehir. Painting, photography, video and installation."
+      next_sec: "Next section", k_install: "Installation", k_video: "Video", k_collective: "Collective", k_text: "Text", k_sound: "Sound", home_line: "Visual artist, Eskişehir. Painting, photography, video and installation."
     }
   };
   var lang = "tr";
@@ -71,7 +67,8 @@
     var a = Math.min.apply(null, ys), b = Math.max.apply(null, ys); return a === b ? String(a) : a + "–" + b;
   }
 
-  var ROUTES = ["resim", "arsiv", "fotograf", "projeler", "atolye", "sergiler", "hakkinda"];
+  var ROUTES = ["resim", "fotograf", "sergiler", "arsiv", "atolye", "hakkinda"];
+  var SERG = (window.SERGILER || []).slice();
 
   /* ---------- üst menü ---------- */
   function renderNav() {
@@ -89,8 +86,7 @@
   function homeCount(r) {
     if (r === "resim") return WORKS.filter(function (w) { return CURRENT.indexOf(w.grp) >= 0; }).length + " " + t("works");
     if (r === "arsiv") return WORKS.filter(function (w) { return CURRENT.indexOf(w.grp) < 0; }).length + " " + t("works");
-    if (r === "fotograf") return PHOTO.reduce(function (n, p) { return n + p.img.length; }, 0) + " " + t("photos");
-    if (r === "projeler") return PROJ.length + " " + t("works");
+    if (r === "sergiler") return SERG.length ? String(SERG.length) : "";
     return "";
   }
 
@@ -139,7 +135,7 @@
     groups.forEach(function (g) { g.anchor = "r" + g.g; });
     setList("resim", groups);
     $("#p-resim").innerHTML = '<div class="calm">' + groups.map(function (g) {
-      return '<section class="calm-g" id="' + g.anchor + '"><h2>' + esc(g.title) + '</h2><div class="calm-grid">' +
+      return '<section class="calm-g' + ((GROUPS[g.g] || {}).notitle ? " notitle" : "") + '" id="' + g.anchor + '">' + ((GROUPS[g.g] || {}).notitle ? "" : "<h2>" + esc(g.title) + "</h2>") + '<div class="calm-grid">' +
         g.list.map(function (w) {
           var n = w.img && w.img[0];
           return '<a class="tile" href="#" data-l="resim" data-id="' + w.id + '"><div class="ph">' + (n ? '<img loading="lazy" alt="' + esc(title(w)) + '" src="' + src(n) + '">' : "") +
@@ -154,38 +150,53 @@
     $("#p-arsiv").innerHTML = headHTML("arsiv", true) + jumpHTML(groups) + groups.map(function (g, i) { return groupHTML(g, i, "arsiv"); }).join("");
   }
   function renderFoto() {
-    var groups = PHOTO.map(function (p) { return { anchor: p.id, title: p.num + " · " + title(p), list: p.img.map(function (n, k) { return { p: p, k: k }; }), p: p }; });
-    LISTS.fotograf = PHOTO;
-    $("#p-fotograf").innerHTML = headHTML("fotograf") + '<nav class="jump">' + groups.map(function (g) { return '<a href="#' + g.anchor + '" data-jump="' + g.anchor + '">' + esc(g.title) + "<small>" + g.list.length + "</small></a>"; }).join("") + "</nav>" +
-      '<div class="photo">' + groups.map(function (g, i) {
-        var p = g.p;
-        return '<section class="grp" id="' + g.anchor + '"><div class="grp-l"><span class="n">' + p.num + '</span><h2>' + esc(title(p)) + '</h2><span class="r">' + esc(p.year + " · " + p.img.length + " " + t("photos")) + "</span><p>" +
-          esc([tx(p.text), medium(p)].filter(Boolean).join(" ")) + '</p></div><div class="grp-r"><div class="grid">' +
-          p.img.map(function (n, k) { return '<a class="tile" href="#" data-l="fotograf" data-id="' + p.id + '" data-k="' + k + '"><div class="ph"><img loading="lazy" alt="' + esc(title(p)) + '" src="' + src(n) + '"></div></a>'; }).join("") +
-          "</div></div></section>";
+    LISTS.fotograf = [];
+    $("#p-fotograf").innerHTML = headHTML("fotograf");
+  }
+  /* ---------- sergiler ve projeler: her kayıt bir başlık, içine girilir ---------- */
+  function sTitle(e) { var w = e.work && byId[e.work]; return w ? title(w) : tx(e.title); }
+  function sKind(e) {
+    if (e.kind) return tx(e.kind);
+    var w = e.work && byId[e.work]; if (!w) return "";
+    return t({ install: "k_install", video: "k_video", collective: "k_collective", text: w.cat === "sound" ? "k_sound" : "k_text" }[w.sub] || "k_install");
+  }
+  function sYear(e) { var w = e.work && byId[e.work]; return e.year || (w && w.year) || ""; }
+  function sortedSerg() {
+    return SERG.map(function (e, i) { return { e: e, i: i }; }).sort(function (a, b) { return sYear(b.e) - sYear(a.e) || a.i - b.i; }).map(function (x) { return x.e; });
+  }
+  function mediaHTML(w) {
+    var h = "";
+    if (w.video) h += '<div class="sd-yt"><iframe src="https://www.youtube-nocookie.com/embed/' + w.video + '" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>';
+    (w.vfiles || []).forEach(function (v) { h += '<video controls playsinline preload="metadata" poster="assets/v/' + v.f + '.jpg" src="assets/v/' + v.f + '.mp4"></video>'; });
+    (w.img || []).forEach(function (n) { h += '<img loading="lazy" alt="" src="' + src(n) + '">'; });
+    return h ? '<div class="sd-media">' + h + "</div>" : "";
+  }
+  function workInfo(w) {
+    var place = w.place ? (w.place.split(" / ")[lang === "en" ? 1 : 0] || w.place) : "";
+    return [medium(w), w.size, place].filter(Boolean).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("") + (w.text ? '<p class="x">' + esc(tx(w.text)) + "</p>" : "");
+  }
+  function renderSergiler(sub) {
+    var box = $("#p-sergiler");
+    var e = sub && SERG.filter(function (x) { return x.id === sub; })[0];
+    if (!e) {
+      box.innerHTML = headHTML("sergiler") + '<div class="sl">' + sortedSerg().map(function (x) {
+        return '<a class="sl-row" href="#sergiler/' + x.id + '"><span class="y">' + esc(sYear(x)) + '</span><span class="t">' + esc(sTitle(x)) + '</span><span class="k">' + esc(sKind(x)) + "</span></a>";
       }).join("") + "</div>";
-  }
-  function renderProjeler() {
-    var SUBS = ["install", "video", "collective", "proposal", "text"];
-    var groups = SUBS.map(function (s) {
-      var l = PROJ.filter(function (w) { return w.sub === s; }).sort(function (a, b) { return PREVIEW ? ORDER[a.id] - ORDER[b.id] : (a.vno || 0) - (b.vno || 0) || (a.pri || 99) - (b.pri || 99) || b.year - a.year; });
-      return l.length ? { anchor: "s-" + s, title: t("sub_" + s), list: l, range: yrange(l) } : null;
-    }).filter(Boolean);
-    setList("projeler", groups);
-    $("#p-projeler").innerHTML = headHTML("projeler", true) + jumpHTML(groups) + groups.map(function (g, i) { return groupHTML(g, i, "projeler"); }).join("");
-  }
-  function renderSergiler() {
-    var groups = $$(".page-about .cv-list[data-shows]").map(function (ul, i) {
-      var rows = $$("li", ul).map(function (li) {
-        var y = $("span", li).textContent, tr = $('[lang="tr"]', li), en = $('[lang="en"]', li);
-        return '<div class="row"><span class="y">' + esc(y) + '</span><span class="t">' + esc((lang === "en" && en ? en : tr).textContent) + "</span></div>";
-      }).join("");
-      return '<section class="grp shows" id="sh' + i + '"><div class="grp-l"><span class="n">' + pad(i + 1) + "</span><h2>" + esc(t(ul.dataset.shows)) + '</h2></div><div class="grp-r">' + rows + "</div></section>";
-    }).join("");
-    $("#p-sergiler").innerHTML = headHTML("sergiler") + groups;
+      return;
+    }
+    var w = e.work && byId[e.work];
+    var info = [sKind(e), tx(e.place)].filter(Boolean).map(function (x) { return "<p>" + esc(x) + "</p>"; }).join("");
+    var body = (e.text ? '<p class="x">' + esc(tx(e.text)) + "</p>" : "") + (e.img && e.img.length ? mediaHTML({ img: e.img }) : "");
+    if (w) body += '<div class="sd-info">' + workInfo(w) + "</div>" + mediaHTML(w);
+    (e.works || []).forEach(function (id) {
+      var x = byId[id]; if (!x) return;
+      body += '<section class="sd-work"><h2>' + esc(title(x)) + '</h2><div class="sd-info">' + workInfo(x) + "</div>" + mediaHTML(x) + "</section>";
+    });
+    box.innerHTML = '<div class="sd"><a class="sd-back" href="#sergiler">← ' + esc(t("sergiler")) + '</a><h1>' + esc(sTitle(e)) + '</h1><p class="sd-y">' + esc(sYear(e)) + "</p>" +
+      '<div class="sd-info">' + info + "</div>" + body + "</div>";
   }
   function renderAll() {
-    renderResim(); renderArsiv(); renderFoto(); renderProjeler(); renderSergiler();
+    renderResim(); renderArsiv(); renderFoto(); renderSergiler(sergSub);
     $$(".tile").forEach(function (el) { var im = $("img", el); if (!im) return el.classList.add("in");
       if (im.complete && im.naturalWidth) el.classList.add("in"); else im.addEventListener("load", function () { el.classList.add("in"); }); });
     $$(".page-index").forEach(function (pg) {
@@ -290,9 +301,12 @@
   $("#lb-media").addEventListener("touchend", function (e) { if (tsx == null) return; var d = tsx - e.changedTouches[0].clientX; tsx = null; if (Math.abs(d) > 40) { if (!stepSlide(d > 0 ? 1 : -1)) stepWork(d > 0 ? 1 : -1); } }, { passive: true });
 
   /* ---------- yönlendirme ---------- */
-  var route = "", pendingAnchor = "";
+  var route = "", pendingAnchor = "", sergSub = "";
   function onRoute() {
-    var h = location.hash.replace(/^#\/?/, "").split("/")[0], r = h || "home";
+    var parts = location.hash.replace(/^#\/?/, "").split("/"), h = parts[0], r = h || "home";
+    if (r === "projeler") { location.replace("#sergiler"); return; }
+    var sub = r === "sergiler" ? decodeURIComponent(parts[1] || "") : "";
+    if (r === "sergiler" && sub !== sergSub) { sergSub = sub; renderSergiler(sub); window.scrollTo(0, 0); }
     if (r !== "home" && ROUTES.indexOf(r) < 0) {
       // grup çapası (#g11 gibi): sayfa değişmeden kaydır
       var tg = document.getElementById(r); if (tg) { tg.scrollIntoView(); return; }
