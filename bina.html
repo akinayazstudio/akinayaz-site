@@ -63,6 +63,13 @@ body.dark .spot .col{filter:brightness(.55)}
 .hud .left button{font-size:12px}
 @media (max-width:700px){.hud .left{top:auto;bottom:86px;transform:none;gap:16px}}
 
+/* yönlendirilen nesnenin üstündeki ad */
+.pin{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 14px));pointer-events:none;font:300 12px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;
+  color:#fff;padding:8px 10px 7px;background:rgba(0,0,0,.6);white-space:nowrap;animation:pinin 1s var(--ease) both .3s}
+.pin::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:12px;background:rgba(255,255,255,.7)}
+@keyframes pinin{from{opacity:0;transform:translate(-50%,calc(-100% - 4px))}to{opacity:1}}
+.spot.pinned .col{opacity:1}
+
 /* etiket imleci izler */
 #tip{position:fixed;z-index:20;pointer-events:none;font:300 12px/1.2 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;
   background:rgba(0,0,0,.55);padding:7px 10px 6px;opacity:0;transform:translate(14px,14px);transition:opacity .25s;white-space:nowrap;backdrop-filter:blur(4px)}
@@ -176,7 +183,7 @@ body.dark .spot .col{filter:brightness(.55)}
   /* ---------- sahneler ---------- */
   var SC = {
     giris: { name: "Giriş", img: "assets/w/ic-giris.jpg", turn: { to: "sol", label: "Sola dön" },
-      hud: { left: [{ label: "Sanatçı beyanı", paper: "beyan" }, { label: "Biyografi", paper: "bio" }], center: { label: "İçeri", go: "hol", spot: 0 } }, spots: [
+      hud: { left: [{ label: "Sanatçı beyanı", go: "sol", focus: 1 }, { label: "Biyografi", go: "sol", focus: 2 }], center: { label: "İçeri", go: "hol", spot: 0 } }, spots: [
       { label: "İçeri", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
       { label: "Lamba", poly: [[805, 265], [965, 265], [965, 372], [805, 372]], light: true },
       { label: "Camın ardı", poly: [[110, 450], [570, 450], [570, 1085], [110, 1085]], go: "hol" }
@@ -288,7 +295,7 @@ body.dark .spot .col{filter:brightness(.55)}
     return d;
   }
 
-  function show(key, origin, push) {
+  function show(key, origin, push, focus) {
     var stage = $("#stage");
     if (push !== false && cur) hist.push(cur);
     var swap = function () {
@@ -304,6 +311,7 @@ body.dark .spot .col{filter:brightness(.55)}
       var spots = stage.querySelectorAll(".spot:not(.mute)");
       setTimeout(function () { spots.forEach(function (s) { s.classList.add("flash"); }); }, 700);
       setTimeout(function () { spots.forEach(function (s) { s.classList.remove("flash"); }); }, 2100);
+      if (focus != null) pin(stage, key, focus);
     };
     if (!stage.firstChild) return swap();
     if (origin) stage.style.transformOrigin = origin.x + "px " + origin.y + "px";
@@ -311,10 +319,24 @@ body.dark .spot .col{filter:brightness(.55)}
     setTimeout(swap, 850);
   }
 
+  /* yönlendirilen nesne: renkli kalır, adı üstünde durur, tıklanınca açılır */
+  function pin(stage, key, i) {
+    var g = stage.querySelectorAll(".spot")[i], svg = stage.querySelector("svg"); if (!g) return;
+    g.classList.add("on", "pinned");
+    var poly = SC[key].spots[i].poly, cx = 0, top = 1e9;
+    poly.forEach(function (q) { cx += q[0] / poly.length; top = Math.min(top, q[1]); });
+    var pt = svg.createSVGPoint(); pt.x = cx; pt.y = top; pt = pt.matrixTransform(svg.getScreenCTM());
+    var l = document.createElement("div"); l.className = "pin"; l.textContent = SC[key].spots[i].label;
+    l.style.left = pt.x + "px"; l.style.top = pt.y + "px"; stage.appendChild(l);
+    var off = function () { g.classList.remove("pinned"); l.remove(); };
+    g.addEventListener("click", off, { once: true });
+    g.addEventListener("pointerleave", function () { if (g.classList.contains("pinned")) g.classList.add("on"); });
+  }
+
   function act(s, e) {
     if (s.mute) return;
     var o = e && e.clientX ? { x: e.clientX, y: e.clientY } : null;
-    if (s.go) return show(s.go, o);
+    if (s.go) return show(s.go, o, true, s.focus);
     if (s.paper) return openPaper(s.paper);
     if (s.peep) return openPeep();
     if (s.light) return document.body.classList.toggle("dark");
