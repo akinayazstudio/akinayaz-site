@@ -7,7 +7,7 @@
 <title>Akın Ayaz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
 <style>
 /* Bina — giriş: kapalı ana kapı, önünde ad. "Yürü" deyince ad çekilir, kapı netleşir. */
 *{box-sizing:border-box}
@@ -21,47 +21,23 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
   transition:filter 4.2s cubic-bezier(.3,.1,.2,1),transform 6s cubic-bezier(.25,.1,.2,1)}
 body.walk .door{filter:blur(0) brightness(.82) saturate(.85);transform:scale(1.0)}
 
-/* üst satır: Lynch'teki gibi küçük ve sessiz */
-.top{position:fixed;inset:0 0 auto 0;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;padding:34px clamp(20px,2.2vw,40px);z-index:3;font-size:clamp(15px,1.25vw,22px);letter-spacing:.02em}
-.top .l{color:#6a6a6a}
-.top .go{justify-self:start;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid #fff;padding-bottom:2px;transition:opacity 1.2s}
-.top .r{justify-self:end;color:#6a6a6a}
-body.walk .top .go{opacity:0;pointer-events:none}
+/* ad: ince, sakin; altında küçük "Yürü" */
+.name{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,48px);z-index:2;padding:0 24px;text-align:center}
+.name h1{margin:0;font:300 min(6.4vw,11vh)/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.22em;text-transform:uppercase;padding-left:.22em;
+  transition:opacity 2.4s cubic-bezier(.4,0,.2,1),letter-spacing 3.2s cubic-bezier(.3,.1,.2,1)}
+.go{font:300 12px/1 "Inter",sans-serif;letter-spacing:.32em;text-transform:uppercase;padding:10px 0 8px .32em;color:rgba(255,255,255,.75);border-bottom:1px solid rgba(255,255,255,.4);transition:color .4s,border-color .4s,opacity 1.2s}
+.go:hover{color:#fff;border-color:#fff}
+body.walk .name h1{opacity:0;letter-spacing:.32em}
+body.walk .go{opacity:0;pointer-events:none}
 
-/* ad: büyük, düz, grenli kenarlı */
-.name{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none;padding:0 clamp(16px,2vw,40px)}
-.name h1{margin:0;width:100%;text-align:center;white-space:nowrap;font-weight:500;text-transform:uppercase;letter-spacing:-.015em;line-height:.8;
-  font-size:min(18vw,34vh);filter:url(#grain);
-  transition:opacity 2.4s cubic-bezier(.4,0,.2,1),letter-spacing 3.2s cubic-bezier(.3,.1,.2,1),filter 2.4s}
-body.walk .name h1{opacity:0;letter-spacing:.06em}
-
-@media (max-width:700px){
-  .top{grid-template-columns:1fr auto;padding:24px 20px}
-  .top .r{display:none}
-  .name h1{white-space:normal;font-size:min(26vw,22vh);line-height:.86}
-}
-@media (prefers-reduced-motion:reduce){.door,.name h1,.top .go{transition-duration:.01s}}
+@media (max-width:700px){.name h1{font-size:min(9.5vw,9vh);letter-spacing:.16em;padding-left:.16em}}
+@media (prefers-reduced-motion:reduce){.door,.name h1,.go{transition-duration:.01s}}
 </style>
 </head>
 <body>
-<!-- harfleri grenli yapan filtre (davidlynch.com'daki dağılmış kenar) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="grain" x="-5%" y="-20%" width="110%" height="140%">
-    <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="7" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation=".35"/>
-  </filter>
-</svg>
-
 <div class="door" id="door"></div>
 
-<header class="top">
-  <span class="l">Eskişehir</span>
-  <button type="button" class="go" id="go">Yürü</button>
-  <span class="r"></span>
-</header>
-
-<div class="name"><h1>Akın Ayaz</h1></div>
+<div class="name"><h1>Akın Ayaz</h1><button type="button" class="go" id="go">Yürü</button></div>
 
 <script>
 (function () {
