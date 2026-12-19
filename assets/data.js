@@ -1243,24 +1243,7 @@ window.WORKS = [
    "en": "Single-channel video, black and white, sound · 01:20 · Music by Ege Ön"
   },
   "sub": "video",
-  "check": "kurgulu video dosyası yok — şimdilik ham çekimler",
-  "vfiles": [
-   {
-    "f": "ivory-ham-1",
-    "tr": "Ham çekim 1 · IMG_6638",
-    "en": "Raw footage 1"
-   },
-   {
-    "f": "ivory-ham-2",
-    "tr": "Ham çekim 2 · IMG_6630",
-    "en": "Raw footage 2"
-   },
-   {
-    "f": "ivory-ham-3",
-    "tr": "Ham çekim 3 · ekran kaydı (sırtlanlar)",
-    "en": "Raw footage 3"
-   }
-  ],
+  "check": "video yok — ham çekimler kaldırıldı (19 Ara 2026)",
   "grp": 4,
   "img": [
    "the-ivory-has-grown-1",

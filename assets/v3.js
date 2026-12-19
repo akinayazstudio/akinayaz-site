@@ -148,7 +148,7 @@
   }
   /* ---------- video: her iş büyük oynatıcıyla, altında yalnızca adı ---------- */
   function renderVideo() {
-    var list = PROJ.filter(function (w) { return w.sub === "video"; }).sort(function (a, b) { return b.year - a.year || (a.vno || 0) - (b.vno || 0); });
+    var list = PROJ.filter(function (w) { return w.sub === "video" && (w.video || (w.vfiles && w.vfiles.length)); }).sort(function (a, b) { return b.year - a.year || (a.vno || 0) - (b.vno || 0); });
     $("#p-video").innerHTML = '<div class="vl">' + list.map(function (w) {
       var h = "";
       if (w.video) h += '<div class="sd-yt"><iframe src="https://www.youtube-nocookie.com/embed/' + w.video + '" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy" title="' + esc(title(w)) + '"></iframe></div>';
