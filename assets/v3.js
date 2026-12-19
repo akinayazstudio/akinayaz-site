@@ -14,7 +14,8 @@
   }
   var ORDER = {}; ALL.forEach(function (w, i) { ORDER[w.id] = i; });
   var byId = {}; ALL.forEach(function (w) { byId[w.id] = w; });
-  var CURRENT = Object.keys(GROUPS).filter(function (k) { return GROUPS[k].current; }).map(Number);
+  var CURRENT = Object.keys(GROUPS).filter(function (k) { return GROUPS[k].current; }).map(Number)
+    .sort(function (a, b) { var oa = GROUPS[a].order, ob = GROUPS[b].order; return (oa == null ? 99 : oa) - (ob == null ? 99 : ob) || a - b; });
   var WORKS = ALL.filter(function (w) { return w.section === "works"; });
   var PROJ = ALL.filter(function (w) { return w.section === "projects"; });
   var PHOTO = ALL.filter(function (w) { return w.section === "photo"; });

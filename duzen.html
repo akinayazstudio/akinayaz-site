@@ -102,7 +102,8 @@ section.c h2 small{color:var(--mute);font-weight:400}
   var SUBS = { install: "Mekâna özgü yerleştirmeler", video: "Video işleri", collective: "Kolektif", proposal: "Öneriler", text: "Metin ve ses" };
   function ckey(w) { return w.section === "photo" ? "f" : w.section === "projects" ? "p:" + (w.sub || "") : "w:" + (w.grp || 0); }
   function containers() {
-    var cur = Object.keys(GROUPS).filter(function (k) { return GROUPS[k].current; });
+    var cur = Object.keys(GROUPS).filter(function (k) { return GROUPS[k].current; })
+      .sort(function (a, b) { var oa = GROUPS[a].order, ob = GROUPS[b].order; return (oa == null ? 99 : oa) - (ob == null ? 99 : ob) || a - b; });
     var arc = Object.keys(GROUPS).filter(function (k) { return !GROUPS[k].current; })
       .sort(function (a, b) { return (GROUPS[a].order || 99) - (GROUPS[b].order || 99) || a - b; });
     var list = cur.map(function (k) { return { key: "w:" + k, title: "Resim · " + GROUPS[k].tr }; })
