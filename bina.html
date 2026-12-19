@@ -50,6 +50,19 @@ body.dark .base{filter:url(#gray) brightness(.32)}
 .spot.mute .hit{cursor:default}
 body.dark .spot .col{filter:brightness(.55)}
 
+/* sahne üstü yazılar: ne yapılacağını söyler */
+.hud{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hud::before{content:"";position:absolute;inset:0 auto 0 0;width:min(46vw,520px);background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0))}
+.hud .center::before{content:"";position:absolute;left:50%;top:50%;width:260px;height:140px;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,0,0,.45),rgba(0,0,0,0));z-index:-1}
+.hud .left{position:absolute;left:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.hud .center{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.hud button{pointer-events:auto;font:300 13px/1 "Inter",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#fff;
+  padding:10px 0 8px .3em;border-bottom:1px solid rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7);transition:border-color .3s,opacity .3s}
+.hud button:hover{border-color:#fff}
+.hud .center button{font-size:15px;letter-spacing:.42em;padding-left:.42em}
+.hud .left button{font-size:12px}
+@media (max-width:700px){.hud .left{top:auto;bottom:86px;transform:none;gap:16px}}
+
 /* etiket imleci izler */
 #tip{position:fixed;z-index:20;pointer-events:none;font:300 12px/1.2 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;
   background:rgba(0,0,0,.55);padding:7px 10px 6px;opacity:0;transform:translate(14px,14px);transition:opacity .25s;white-space:nowrap;backdrop-filter:blur(4px)}
@@ -162,7 +175,8 @@ body.dark .spot .col{filter:brightness(.55)}
 
   /* ---------- sahneler ---------- */
   var SC = {
-    giris: { name: "Giriş", img: "assets/w/ic-giris.jpg", turn: { to: "sol", label: "Sola dön" }, spots: [
+    giris: { name: "Giriş", img: "assets/w/ic-giris.jpg", turn: { to: "sol", label: "Sola dön" },
+      hud: { left: [{ label: "Sanatçı beyanı", paper: "beyan" }, { label: "Biyografi", paper: "bio" }], center: { label: "İçeri", go: "hol", spot: 0 } }, spots: [
       { label: "İçeri", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
       { label: "Lamba", poly: [[805, 265], [965, 265], [965, 372], [805, 372]], light: true },
       { label: "Camın ardı", poly: [[110, 450], [570, 450], [570, 1085], [110, 1085]], go: "hol" }
@@ -258,11 +272,28 @@ body.dark .spot .col{filter:brightness(.55)}
     return svg;
   }
 
+  function hud(sc) {
+    var d = document.createElement("div"); d.className = "hud";
+    function btn(h) {
+      var b = document.createElement("button"); b.type = "button"; b.textContent = h.label;
+      b.addEventListener("click", function (e) { act(h, e); });
+      if (h.spot != null) {   // yazının üstüne gelince ilgili nesne de renklensin
+        b.addEventListener("pointerenter", function () { var g = d.parentNode.querySelectorAll(".spot")[h.spot]; if (g) g.classList.add("on"); });
+        b.addEventListener("pointerleave", function () { var g = d.parentNode.querySelectorAll(".spot")[h.spot]; if (g) g.classList.remove("on"); });
+      }
+      return b;
+    }
+    if (sc.hud.left) { var l = document.createElement("div"); l.className = "left"; sc.hud.left.forEach(function (h) { l.appendChild(btn(h)); }); d.appendChild(l); }
+    if (sc.hud.center) { var c = document.createElement("div"); c.className = "center"; c.appendChild(btn(sc.hud.center)); d.appendChild(c); }
+    return d;
+  }
+
   function show(key, origin, push) {
     var stage = $("#stage");
     if (push !== false && cur) hist.push(cur);
     var swap = function () {
       stage.innerHTML = ""; stage.appendChild(build(key)); cur = key;
+      if (SC[key].hud) stage.appendChild(hud(SC[key]));
       var sc = SC[key];
       $("#where").textContent = sc.name;
       $("#back").hidden = false;
