@@ -134,13 +134,18 @@
   }
 
   function renderResim() {
+    /* sade düzen: giriş metni, grup çubuğu ve küçük açıklamalar yok; yalnızca eserler ve adları */
     var groups = groupsByGrp(WORKS, function (w) { return CURRENT.indexOf(w.grp) >= 0; }).sort(function (a, b) { return CURRENT.indexOf(a.g) - CURRENT.indexOf(b.g); });
     groups.forEach(function (g) { g.anchor = "r" + g.g; });
     setList("resim", groups);
-    $("#p-resim").innerHTML =
-      '<div class="intro"><div><p class="eyebrow">' + esc(t("intro_k")) + "</p><h1>" + (lang === "en" ? "<i>Blur</i>" : "<i>Bulanık</i>") + "</h1></div>" +
-      '<div><p class="q">' + esc(t("intro_q")) + '</p><p class="m">' + esc(t("intro_m")) + '</p><a href="#hakkinda" data-to="arastirma">' + esc(t("intro_more")) + "</a></div></div>" +
-      jumpHTML(groups) + groups.map(function (g, i) { return groupHTML(g, i, "resim", true); }).join("");
+    $("#p-resim").innerHTML = '<div class="calm">' + groups.map(function (g) {
+      return '<section class="calm-g" id="' + g.anchor + '"><h2>' + esc(g.title) + '</h2><div class="calm-grid">' +
+        g.list.map(function (w) {
+          var n = w.img && w.img[0];
+          return '<a class="tile" href="#" data-l="resim" data-id="' + w.id + '"><div class="ph">' + (n ? '<img loading="lazy" alt="' + esc(title(w)) + '" src="' + src(n) + '">' : "") +
+            '</div><span class="t">' + esc(title(w)) + "</span></a>";
+        }).join("") + "</div></section>";
+    }).join("") + "</div>";
   }
   function renderArsiv() {
     var groups = groupsByGrp(WORKS, function (w) { return CURRENT.indexOf(w.grp) < 0; })
