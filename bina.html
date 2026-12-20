@@ -98,6 +98,8 @@ body.dark .spot .col{filter:brightness(.55)}
 #box .top .sp{flex:1}
 #box .top button{font:300 11px/1 "Inter",sans-serif;letter-spacing:.24em;text-transform:uppercase;color:rgba(232,228,220,.75)}
 #box .top button:hover{color:#fff}
+#box .foot{text-align:center;padding:0 0 90px}#box .foot button{font:300 12px/1 "Inter",sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(232,228,220,.8);padding-bottom:8px;border-bottom:1px solid rgba(232,228,220,.4)}#box .foot button:hover{color:#fff;border-color:#fff}
+#box .top button{border-bottom:1px solid rgba(232,228,220,.4);padding-bottom:6px}
 #box .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(48px,7vh,90px) clamp(28px,4vw,64px);padding:clamp(30px,5vh,60px) clamp(20px,4vw,64px) 120px;align-items:end}
 #box figure{margin:0;cursor:pointer}
 #box figure .ph{display:flex;align-items:flex-end;justify-content:center;aspect-ratio:1}
@@ -210,8 +212,9 @@ body.dark .spot .col{filter:brightness(.55)}
 </div>
 <div id="tip"></div>
 <div id="box" aria-label="Bölüm">
-  <div class="top"><span class="n" id="boxn"></span><h2 id="boxt"></h2><span class="sp"></span><button type="button" id="boxout">← Geri dön</button></div>
+  <div class="top"><span class="n" id="boxn"></span><h2 id="boxt"></h2><span class="sp"></span><button type="button" id="boxout">← Posta kutularına dön</button></div>
   <div class="grid" id="boxcol"></div>
+  <div class="foot"><button type="button" id="boxout2">← Posta kutularına dön</button></div>
 </div>
 <div id="work"><div class="main" id="wmain"></div><aside id="waside"></aside></div>
 
@@ -219,7 +222,7 @@ body.dark .spot .col{filter:brightness(.55)}
 <div class="veil" id="peep"><button type="button" class="x" data-close>Kapat</button><div class="hole" id="hole"></div><div class="cap" id="pcap"></div></div>
 <div class="veil" id="boxes"><div class="list" id="blist"></div></div>
 
-<script src="assets/data.js?v=9"></script>
+<script src="assets/data.js?v=10"></script>
 <script>
 (function () {
   "use strict";
@@ -535,7 +538,7 @@ body.dark .spot .col{filter:brightness(.55)}
     resim: { n: "11", title: "Resim", works: function () {
       var G = window.GROUPS || {}, cur = Object.keys(G).filter(function (k) { return G[k].current; })
         .sort(function (a, b) { var oa = G[a].order, ob = G[b].order; return (oa == null ? 99 : oa) - (ob == null ? 99 : ob) || a - b; }).map(Number);
-      var out = []; cur.forEach(function (g) { (window.WORKS || []).forEach(function (w) { if (w.section === "works" && w.grp === g && w.img && w.img.length) out.push(w); }); });
+      var out = []; cur.forEach(function (g) { (window.WORKS || []).forEach(function (w) { if (w.section === "works" && !w.hidden && w.grp === g && w.img && w.img.length) out.push(w); }); });
       return out;
     } }
   };
@@ -560,7 +563,7 @@ body.dark .spot .col{filter:brightness(.55)}
     if (!inBox) return; inBox = null;
     $("#work").classList.remove("open"); $("#box").classList.remove("open");
   }
-  $("#boxout").addEventListener("click", leaveBox);
+  $("#boxout").addEventListener("click", leaveBox); $("#boxout2").addEventListener("click", leaveBox);
 
   function openWork(i) {
     wi = (i + boxList.length) % boxList.length; var w = boxList[wi];
@@ -569,13 +572,13 @@ body.dark .spot .col{filter:brightness(.55)}
     var med = w.medium ? (w.medium.tr || w.medium) : "";
     var a = "<h3>" + wTitle(w) + "</h3><div class=\"meta\">" + [w.year, med, w.size].filter(Boolean).join("<br>") + "</div>";
     if (w.img.length > 1) a += '<div class="th">' + w.img.map(function (n, k) { return '<button type="button" data-n="' + n + '"' + (k ? "" : ' class="on"') + '><img loading="lazy" alt="" src="' + imgSrc(n) + '"></button>'; }).join("") + "</div>";
-    a += '<div class="nav"><button type="button" data-w="-1">← Önceki</button><button type="button" data-w="1">Sonraki →</button><button type="button" data-w="0">Tüm resimler</button></div>';
+    a += '<div class="nav"><button type="button" data-w="-1">← Önceki</button><button type="button" data-w="1">Sonraki →</button><button type="button" data-w="0">Tüm resimler</button><button type="button" data-w="9">Posta kutuları</button></div>';
     $("#waside").innerHTML = a;
     $("#waside").querySelectorAll(".th button").forEach(function (b) {
       b.addEventListener("click", function () { $("#waside").querySelectorAll(".th button").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); big(b.dataset.n); });
     });
     $("#waside").querySelectorAll(".nav button").forEach(function (b) {
-      b.addEventListener("click", function () { var d = +b.dataset.w; if (!d) return closeWork(); openWork(wi + d); });
+      b.addEventListener("click", function () { var d = +b.dataset.w; if (!d) return closeWork(); if (d === 9) return leaveBox(); openWork(wi + d); });
     });
     $("#work").classList.add("open");
   }
@@ -603,7 +606,7 @@ body.dark .spot .col{filter:brightness(.55)}
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAll(); });
 
   /* gözetleme deliği: son dönem işlerden biri, deliğin ardında bulanıktan nete */
-  var WORKS = (window.WORKS || []).filter(function (w) { return w.section === "works" && [13, 1, 2].indexOf(w.grp) >= 0 && w.img && w.img.length; });
+  var WORKS = (window.WORKS || []).filter(function (w) { return w.section === "works" && !w.hidden && [13, 1, 2].indexOf(w.grp) >= 0 && w.img && w.img.length; });
   var pi = Math.floor(Math.random() * Math.max(1, WORKS.length));
   function peepNext() {
     if (!WORKS.length) return;
