@@ -124,7 +124,7 @@
 
   function renderResim() {
     /* sade düzen: giriş metni, grup çubuğu ve küçük açıklamalar yok; yalnızca eserler ve adları */
-    var groups = groupsByGrp(WORKS, function (w) { return CURRENT.indexOf(w.grp) >= 0; }).sort(function (a, b) { return CURRENT.indexOf(a.g) - CURRENT.indexOf(b.g); });
+    var groups = groupsByGrp(WORKS, function (w) { return !w.hidden && CURRENT.indexOf(w.grp) >= 0; }).sort(function (a, b) { return CURRENT.indexOf(a.g) - CURRENT.indexOf(b.g); });
     groups.forEach(function (g) { g.anchor = "r" + g.g; });
     setList("resim", groups);
     $("#p-resim").innerHTML = '<div class="calm">' + groups.map(function (g) {

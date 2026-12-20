@@ -836,6 +836,7 @@ window.WORKS = [
  },
  {
   "id": "the-ivory-sleeps",
+  "hidden": true,
   "year": 2026,
   "cat": "painting",
   "section": "works",
@@ -853,6 +854,7 @@ window.WORKS = [
  },
  {
   "id": "untitled-2026-2",
+  "hidden": true,
   "year": 2026,
   "cat": "painting",
   "section": "works",
@@ -869,6 +871,7 @@ window.WORKS = [
  },
  {
   "id": "untitled-2026-165",
+  "hidden": true,
   "year": 2026,
   "cat": "painting",
   "section": "works",
@@ -886,6 +889,7 @@ window.WORKS = [
  },
  {
   "id": "untitled-2026-194",
+  "hidden": true,
   "year": 2026,
   "cat": "painting",
   "section": "works",
