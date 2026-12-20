@@ -61,7 +61,11 @@ body.dark .spot .col{filter:brightness(.55)}
 .hud button{pointer-events:auto;font:300 13px/1 "Inter",sans-serif;letter-spacing:.3em;text-transform:uppercase;color:#fff;
   padding:10px 0 8px .3em;border-bottom:1px solid rgba(255,255,255,.55);text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 18px rgba(0,0,0,.7);transition:border-color .3s,opacity .3s}
 .hud button:hover{border-color:#fff}
-.hud .center button{font-size:15px;letter-spacing:.42em;padding-left:.42em}
+.hud .center{display:flex;gap:clamp(28px,5vw,84px);white-space:nowrap}
+.hud .center button{font-size:14px;letter-spacing:.34em;padding-left:.34em}
+.hud .below{position:absolute;left:50%;top:calc(50% + 70px);transform:translateX(-50%)}
+.hud .below button{font-size:11px;letter-spacing:.3em}
+.hud .center::before{width:150%!important;height:220px!important}
 .hud .right{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:22px}
 .hud .bottom{position:absolute;left:50%;bottom:76px;transform:translateX(-50%)}
 .hud .right button,.hud .bottom button{font-size:12px}
@@ -74,7 +78,7 @@ body.dark .spot .col{filter:brightness(.55)}
 .tag.edge{transform:none}.tag.edge::after{display:none}.tag.edge-r{transform:translateX(-100%)}
 .tag.mute{background:rgba(0,0,0,.25);color:rgba(255,255,255,.5);cursor:default}
 .hud .left button{font-size:12px}
-@media (max-width:700px){.hud .left{top:auto;bottom:120px;transform:none;gap:16px}.hud .right{top:auto;bottom:120px;transform:none}.tag{font-size:9px;letter-spacing:.12em}.tag.below{font-size:8px;letter-spacing:.04em;padding:5px 3px 4px}}
+@media (max-width:700px){.hud .center{flex-direction:column;align-items:center;gap:22px}.hud .below{top:calc(50% + 130px)}.hud .left{top:auto;bottom:120px;transform:none;gap:16px}.hud .right{top:auto;bottom:120px;transform:none}.tag{font-size:9px;letter-spacing:.12em}.tag.below{font-size:8px;letter-spacing:.04em;padding:5px 3px 4px}}
 
 /* yönlendirilen nesnenin üstündeki ad */
 .pin{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 14px));pointer-events:none;font:300 12px/1 "Inter",sans-serif;letter-spacing:.22em;text-transform:uppercase;
@@ -209,16 +213,16 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Hole gir", poly: [[1130, 380], [1940, 330], [1940, 1350], [1130, 1250]], go: "giris" }
       ] },
     giris: { name: "Hol girişi", img: "assets/w/ic-giris.jpg", fx: .54,
-      hud: { center: [{ label: "İçeri gir", go: "hol", spot: 0 }], bottom: [BACK] },
+      hud: { center: [{ label: "Çalışmalar", go: "kutular", spot: 5 }, { label: "Özgeçmiş", go: "dolap", spot: 4, focus: 0 }, { label: "Arşiv", href: SITE + "arsiv", spot: 3 }, { label: "Son işler", go: "sayac", spot: 2, focus: 0 }],
+        below: [{ label: "İçeri gir", go: "hol", spot: 0 }], bottom: [BACK] },
       spots: [
         { label: "İçeri gir", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
         { label: "Lamba", poly: R(805, 265, 965, 372), light: true },
         { label: "Delikler · son işler", poly: R(110, 500, 585, 745), go: "sayac", focus: 0 },
-        { label: "Arşiv", poly: R(712, 565, 838, 880), go: "sayac", focus: 1 },
+        { label: "Arşiv", poly: R(712, 565, 838, 880), href: SITE + "arsiv" },
         { label: "Özgeçmiş", poly: R(885, 590, 1135, 690), go: "dolap", focus: 0 },
         { label: "Çalışmalar", poly: R(1425, 570, 1565, 710), go: "kutular" }
-      ],
-      labels: [[2, "Delikler · son işler"], [3, "Arşiv"], [4, "Özgeçmiş"], [5, "Çalışmalar"]] },
+      ] },
     sol: { name: "Giriş", img: "assets/w/ic-sol.jpg", fx: .56,
       hud: { right: [{ label: "Hole gir", go: "giris", spot: 3 }], bottom: [BACK] },
       labels: [[1, "Sanatçı beyanı"], [2, "Biyografi", "alt"]],
@@ -239,24 +243,20 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Koridor", poly: [[1105, 270], [1405, 270], [1405, 1350], [1105, 1350]], go: "koridor" },
         { label: "Posta kutuları", poly: [[1482, 395], [2400, 150], [2400, 565], [1482, 505]], go: "kutular" }
       ] },
-    sayac: { name: "Hol · sayaçlar", img: "assets/w/ic-sayac.jpg", fx: .45,
+    sayac: { name: "Hol · sayaçlar", img: "assets/w/ic-sayac.jpg", fx: .5,
       hud: { bottom: [BACK] },
-      labels: [[0, "Sayaç delikleri · bak"], [1, "Bodrum kapısı · Arşiv"]],
+      labels: [[0, "Deliklerden bak · son işler"]],
       spots: [
-        { label: "Sayaç delikleri · bak", poly: R(735, 400, 1295, 640), peep: true },
-        { label: "Bodrum kapısı · Arşiv", poly: R(1430, 370, 1805, 1170), href: SITE + "arsiv" },
-        { label: "Belge · eğitim", poly: R(1922, 362, 2090, 503), paper: "egitim" },
-        { label: "Yönetim panosu", poly: R(2100, 300, 2400, 610), go: "dolap" },
-        { label: "Girişe dön", poly: R(0, 0, 690, 1350), go: "giris" }
+        { label: "Deliklerden bak · son işler", poly: R(360, 440, 2200, 935), peep: true }
       ] },
     dolap: { name: "Hol · yönetim panosu", img: "assets/w/ic-dolap.jpg", fx: .5,
       hud: { bottom: [BACK] },
       labels: [[0, "Apartman yönetimi · özgeçmiş"], [1, "Belge · eğitim"]],
       spots: [
-        { label: "Apartman yönetimi · özgeçmiş", poly: R(1085, 300, 1622, 668), paper: "cv" },
-        { label: "Belge · eğitim", poly: R(778, 372, 1027, 568), paper: "egitim" },
-        { label: "Koridor", poly: R(1645, 150, 2400, 1350), go: "koridor" },
-        { label: "Bodrum kapısı · Arşiv", poly: [[0, 160], [560, 330], [640, 1350], [0, 1350]], href: SITE + "arsiv" }
+        { label: "Apartman yönetimi · özgeçmiş", poly: R(890, 445, 1537, 862), paper: "cv" },
+        { label: "Belge · eğitim", poly: R(486, 494, 792, 716), paper: "egitim" },
+        { label: "Koridor", poly: R(1560, 330, 2400, 1350), go: "koridor" },
+        { label: "Bodrum kapısı · Arşiv", poly: R(0, 330, 235, 1350), href: SITE + "arsiv" }
       ] },
     kutular: { name: "Hol · posta kutuları", img: "assets/w/ic-kutular.jpg",
       hud: { bottom: [BACK] },
@@ -364,7 +364,7 @@ body.dark .spot .col{filter:brightness(.55)}
       }
       return b;
     }
-    ["left", "center", "right", "bottom"].forEach(function (k) {
+    ["left", "center", "below", "right", "bottom"].forEach(function (k) {
       if (!sc.hud[k]) return;
       var c = document.createElement("div"); c.className = k; sc.hud[k].forEach(function (h) { c.appendChild(btn(h)); }); d.appendChild(c);
     });
