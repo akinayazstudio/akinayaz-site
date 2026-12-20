@@ -89,6 +89,79 @@ body.dark .spot .col{filter:brightness(.55)}
 @keyframes pinin{from{opacity:0;transform:translate(-50%,calc(-100% - 4px))}to{opacity:1}}
 .spot.pinned .col{opacity:1}
 
+/* ================= KUTUNUN İÇİ =================
+   Dışarıdan küçük bir posta kutusu, içeriden dibi görünmeyen dar bir ahşap kuyu.
+   Tek ışık yukarıdaki oval delikten gelir; aşağı kaydırdıkça derine inilir. */
+#stage.dive{transition:transform 1.7s cubic-bezier(.55,0,.85,.35),filter 1.7s ease-in!important;transform:scale(16);filter:brightness(.25)}
+#blackout{position:fixed;inset:0;z-index:24;background:#000;opacity:0;pointer-events:none;transition:opacity .9s ease}
+#blackout.on{opacity:1}
+#box{position:fixed;inset:0;z-index:25;overflow-y:auto;overflow-x:hidden;background:#070504;opacity:0;pointer-events:none;transition:opacity 1.4s ease;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+#box::-webkit-scrollbar{display:none}
+#box.open{opacity:1;pointer-events:auto}
+#box .wood{position:fixed;inset:0;pointer-events:none;background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1600'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5 0.012' numOctaves='2' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='900' height='1600' filter='url(%23f)'/%3E%3C/svg%3E") center top/900px 1600px repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1600'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.018 0.0016' numOctaves='5' seed='4' result='t'/%3E%3CfeDisplacementMap in='t' in2='t' scale='90' xChannelSelector='R' yChannelSelector='G'/%3E%3CfeColorMatrix values='0 0 0 0 .2  0 0 0 0 .13  0 0 0 0 .08  0 0 0 1.1 -.38'/%3E%3C/filter%3E%3Crect width='900' height='1600' filter='url(%23g)'/%3E%3C/svg%3E") center top/900px 1600px repeat,
+  #0a0705}
+/* kuyunun kenarları: iki yanda karanlığa dönen ahşap levhalar */
+#box .walls{position:fixed;inset:0;pointer-events:none;background:
+  linear-gradient(90deg,#000 0,rgba(0,0,0,.92) 9%,rgba(0,0,0,.35) 26%,rgba(0,0,0,0) 40%,rgba(0,0,0,0) 60%,rgba(0,0,0,.35) 74%,rgba(0,0,0,.92) 91%,#000 100%)}
+#box .seam{position:fixed;top:0;bottom:0;width:2px;background:rgba(0,0,0,.7);box-shadow:2px 0 0 rgba(255,210,160,.03);pointer-events:none}
+/* delik: yukarıda, dışarının ışığı */
+#box .slot{position:fixed;left:50%;top:4vh;width:min(7vw,64px);height:min(26vh,230px);transform:translateX(-50%);border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse 60% 55% at 50% 40%,#f2ece2,#d6cdbd 70%,#b8ae9c);box-shadow:inset 0 0 6px 2px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.6),0 0 46px 10px rgba(255,236,205,.22),0 0 140px 50px rgba(255,230,195,.07);will-change:transform,opacity}
+#box .beam{position:fixed;left:50%;top:0;width:min(64vw,820px);height:120vh;transform:translateX(-50%);pointer-events:none;
+  background:radial-gradient(ellipse 48% 70% at 50% 0,rgba(255,240,215,.13),rgba(255,230,200,.05) 45%,rgba(0,0,0,0) 72%);will-change:opacity}
+#box .deep{position:fixed;inset:0;pointer-events:none;background:#000;opacity:0;will-change:opacity}
+#box .grain{position:fixed;inset:-50%;pointer-events:none;opacity:.07;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='9'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1.2s steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+#box .col{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;padding:62vh 6vw 40vh}
+#box .head{position:fixed;left:0;right:0;top:44vh;z-index:2;text-align:center;pointer-events:none;transition:opacity .6s}
+#box .head .n{font:300 12px/1 "Inter",sans-serif;letter-spacing:.4em;color:rgba(235,225,210,.5);padding-left:.4em}
+#box .head h2{margin:14px 0 0;font:300 clamp(34px,4.4vw,58px)/1 "Cormorant Garamond",serif;letter-spacing:.18em;text-transform:uppercase;color:#e9e1d4;padding-left:.18em}
+#box .head p{margin:26px 0 0;font:300 11px/1 "Inter",sans-serif;letter-spacing:.32em;text-transform:uppercase;color:rgba(235,225,210,.45);padding-left:.32em;animation:hint 2.6s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(6px);opacity:.6}}
+#box figure{margin:0 0 30vh;display:flex;flex-direction:column;align-items:center;cursor:pointer;position:relative}
+#box figure::before{content:"";position:absolute;left:50%;top:-14%;width:170%;height:128%;transform:translateX(-50%);pointer-events:none;z-index:-1;
+  background:radial-gradient(ellipse 50% 46% at 50% 45%,rgba(255,236,210,.11),rgba(255,230,200,.03) 55%,rgba(0,0,0,0) 72%)}
+#box figure img{display:block;max-width:min(72vw,760px);max-height:70vh;width:auto;height:auto;box-shadow:0 34px 60px -20px rgba(0,0,0,.95),0 0 0 1px rgba(0,0,0,.4);
+  opacity:0;transform:translateY(24px);transition:opacity 1.4s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+#box figure.in img{opacity:1;transform:none}
+#box figcaption{margin-top:22px;font:300 15px/1.3 "Cormorant Garamond",serif;color:rgba(233,225,212,.72);letter-spacing:.04em;opacity:0;transition:opacity 1.6s ease .4s}
+#box figure.in figcaption{opacity:1}
+#box figcaption span{margin-left:12px;font:300 11px "Inter",sans-serif;letter-spacing:.14em;color:rgba(233,225,212,.4)}
+#box .bottom{position:relative;z-index:1;text-align:center;padding:0 0 22vh;font:italic 300 18px "Cormorant Garamond",serif;color:rgba(233,225,212,.35)}
+#box .ctl{position:fixed;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:22px;padding:18px clamp(16px,2.4vw,36px);background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,0));
+  font:300 11px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(235,225,210,.75)}
+#box .ctl button{letter-spacing:.2em;text-transform:uppercase;color:inherit}
+#box .ctl button:hover{color:#fff}
+#box .ctl .sp{flex:1}
+#box .ctl .depth{color:rgba(235,225,210,.4)}
+/* eser */
+#work{position:fixed;inset:0;z-index:28;background:rgba(5,4,3,.97);display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:0;opacity:0;pointer-events:none;transition:opacity .7s ease}
+#work.open{opacity:1;pointer-events:auto}
+#work .main{display:flex;align-items:center;justify-content:center;padding:6vh 4vw;min-height:0}
+#work .main img{max-width:100%;max-height:84vh;display:block;box-shadow:0 30px 60px -20px #000}
+#work aside{border-left:1px solid rgba(255,255,255,.07);padding:9vh 34px 30px;color:#e9e1d4;display:flex;flex-direction:column;gap:22px;overflow:auto}
+#work h3{margin:0;font:300 34px/1.05 "Cormorant Garamond",serif}
+#work .meta{font:300 13px/1.7 "Inter",sans-serif;color:rgba(233,225,212,.65)}
+#work .th{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#work .th button{padding:0;aspect-ratio:1;overflow:hidden;opacity:.45;transition:opacity .3s;outline:1px solid transparent}
+#work .th button.on,#work .th button:hover{opacity:1;outline-color:rgba(255,255,255,.4)}
+#work .th img{width:100%;height:100%;object-fit:cover;display:block}
+#work .nav{margin-top:auto;display:flex;gap:20px;font:300 11px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+#work .nav button{color:rgba(233,225,212,.7);letter-spacing:.2em;text-transform:uppercase;white-space:nowrap}
+#work .nav{flex-wrap:wrap}
+#work .nav button:hover{color:#fff}
+@media (max-width:800px){
+  #work{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  #work .main{padding:4vh 4vw 2vh}#work .main img{max-height:58vh}
+  #work aside{border-left:0;border-top:1px solid rgba(255,255,255,.07);padding:18px 20px 24px;gap:14px}
+  #work h3{font-size:26px}#work .th{grid-template-columns:repeat(5,1fr)}
+  #box figure img{max-width:84vw;max-height:62vh}
+  #box .walls{background:linear-gradient(90deg,#000 0,rgba(0,0,0,.6) 6%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 80%,rgba(0,0,0,.6) 94%,#000 100%)}
+}
+@media (prefers-reduced-motion:reduce){#box .grain{animation:none}}
+
 /* etiket imleci izler */
 #tip{position:fixed;z-index:20;pointer-events:none;font:300 12px/1.2 "Inter",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#fff;
   background:rgba(0,0,0,.55);padding:7px 10px 6px;opacity:0;transform:translate(14px,14px);transition:opacity .25s;white-space:nowrap;backdrop-filter:blur(4px)}
@@ -167,6 +240,16 @@ body.dark .spot .col{filter:brightness(.55)}
   </div>
 </div>
 <div id="tip"></div>
+<div id="blackout"></div>
+<div id="box" aria-label="Kutunun içi">
+  <div class="wood"></div><div class="beam"></div><div class="slot"></div><div class="walls"></div>
+  <div class="seam" style="left:31%"></div><div class="seam" style="left:69%"></div>
+  <div class="deep"></div><div class="grain"></div>
+  <div class="head"><div class="n" id="boxn"></div><h2 id="boxt"></h2><p>aşağı in</p></div>
+  <div class="col" id="boxcol"></div>
+  <div class="ctl"><button type="button" id="boxout">← Delikten çık</button><span class="sp"></span><span class="depth" id="depth"></span></div>
+</div>
+<div id="work"><div class="main" id="wmain"></div><aside id="waside"></aside></div>
 
 <div class="veil" id="paperv"><div class="paper" id="paper"></div></div>
 <div class="veil" id="peep"><button type="button" class="x" data-close>Kapat</button><div class="hole" id="hole"></div><div class="cap" id="pcap"></div></div>
@@ -182,7 +265,7 @@ body.dark .spot .col{filter:brightness(.55)}
 
   /* ---------- posta kutuları: bütün sitenin menüsü ---------- */
   var BOXES = [
-    { n: 11, label: "Resim", href: SITE + "resim" },
+    { n: 11, label: "Resim", href: SITE + "resim", inside: "resim" },
     { n: 10, label: "Fotoğraf", href: SITE + "fotograf" },
     { n: 9, label: "Video", href: SITE + "video" },
     { n: 8, label: "Sergiler", href: SITE + "sergiler" },
@@ -276,7 +359,7 @@ body.dark .spot .col{filter:brightness(.55)}
   Object.keys(KX).forEach(function (k) {
     var n = +k, b = BOXES.filter(function (x) { return x.n === n; })[0], x0 = KX[k];
     var sp = { poly: R(x0, 420, x0 + 122, 597) };
-    if (b) { sp.label = "Daire " + n + " · " + b.label; sp.short = b.short || b.label; if (b.href) sp.href = b.href; if (b.paper) sp.paper = b.paper; }
+    if (b) { sp.label = "Daire " + n + " · " + b.label; sp.short = b.short || b.label; if (b.href) sp.href = b.href; if (b.paper) sp.paper = b.paper; if (b.inside) sp.inside = b.inside; }
     else { sp.label = "Daire " + n + " · boş"; sp.short = "boş"; sp.mute = true; }
     SC.kutular.labels = SC.kutular.labels || [];
     SC.kutular.labels.push([SC.kutular.spots.length, sp.short, "alt"]);
@@ -286,7 +369,7 @@ body.dark .spot .col{filter:brightness(.55)}
   Object.keys(BX).forEach(function (k) {
     var n = +k, b = BOXES.filter(function (x) { return x.n === n; })[0];
     var sp = { poly: box(BX[k][0], BX[k][1]) };
-    if (b) { sp.label = "Daire " + n + " · " + b.label; if (b.href) sp.href = b.href; if (b.paper) sp.paper = b.paper; }
+    if (b) { sp.label = "Daire " + n + " · " + b.label; if (b.href) sp.href = b.href; if (b.paper) sp.paper = b.paper; if (b.inside) sp.inside = b.inside; }
     else { sp.label = "Daire " + n + " · boş"; sp.mute = true; }
     SC.koridor.spots.push(sp);
   });
@@ -470,6 +553,10 @@ body.dark .spot .col{filter:brightness(.55)}
     if (s.mute) return;
     if (s.back) { if (hist.length) show(hist.pop(), null, false); else goOut(); return; }
     var o = e && e.clientX ? { x: e.clientX, y: e.clientY } : null;
+    if (s.inside) {
+      var bb = spotBox(s.poly), pt = place($("#stage"), bb.cx, bb.top + (bb.bot - bb.top) * .42);
+      return dive(s.inside, { x: pt.x, y: pt.y + 10 });
+    }
     if (s.go) return show(s.go, o, true, s.focus);
     if (s.paper) return openPaper(s.paper);
     if (s.peep) return openPeep();
@@ -481,6 +568,96 @@ body.dark .spot .col{filter:brightness(.55)}
       stage.classList.add("leave"); setTimeout(function () { location.href = s.href; }, 800);
     }
   }
+
+  /* ================= kutunun içi ================= */
+  var BOXDATA = {
+    resim: { n: "11", title: "Resim", works: function () {
+      var G = window.GROUPS || {}, cur = Object.keys(G).filter(function (k) { return G[k].current; })
+        .sort(function (a, b) { var oa = G[a].order, ob = G[b].order; return (oa == null ? 99 : oa) - (ob == null ? 99 : ob) || a - b; }).map(Number);
+      var out = []; cur.forEach(function (g) { (window.WORKS || []).forEach(function (w) { if (w.section === "works" && w.grp === g && w.img && w.img.length) out.push(w); }); });
+      return out;
+    } }
+  };
+  var inBox = null, boxList = [], wi = 0, io = null;
+  function wTitle(w) { return w.title || "İsimsiz"; }
+  function imgSrc(n) { return "assets/w/" + n + ".jpg"; }
+
+  function dive(key, o) {
+    var stage = $("#stage"), r = stage.getBoundingClientRect();
+    stage.style.transformOrigin = (o ? o.x : r.width / 2) + "px " + (o ? o.y - 10 : r.height / 2) + "px";
+    tip.classList.remove("on"); stage.classList.add("dive");
+    setTimeout(function () { $("#blackout").classList.add("on"); }, 900);
+    setTimeout(function () { openBox(key); }, 1750);
+  }
+  function openBox(key) {
+    var d = BOXDATA[key]; inBox = key; boxList = d.works();
+    $("#boxn").textContent = d.n; $("#boxt").textContent = d.title;
+    var col = $("#boxcol"); col.innerHTML = "";
+    boxList.forEach(function (w, i) {
+      var f = document.createElement("figure"); f.dataset.i = i;
+      f.innerHTML = '<img loading="lazy" alt="' + wTitle(w) + '" src="' + imgSrc(w.img[0]) + '"><figcaption>' + wTitle(w) + "<span>" + w.year + "</span></figcaption>";
+      f.addEventListener("click", function () { openWork(i); });
+      col.appendChild(f);
+    });
+    var end = document.createElement("div"); end.className = "bottom"; end.textContent = "kutunun dibi";
+    col.appendChild(end);
+    var box = $("#box"); box.scrollTop = 0; box.classList.add("open"); depth();
+    if (io) io.disconnect();
+    io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) e.target.classList.add("in"); }); }, { root: box, threshold: .12 });
+    col.querySelectorAll("figure").forEach(function (f) { io.observe(f); });
+    setTimeout(function () { $("#blackout").classList.remove("on"); }, 300);
+  }
+  /* derine indikçe delik uzaklaşır, ışık azalır */
+  function depth() {
+    var box = $("#box"), t = box.scrollTop, h = box.scrollHeight - box.clientHeight || 1, k = Math.min(1, t / h);
+    box.querySelector(".slot").style.transform = "translateX(-50%) translateY(" + (-t * .35) + "px) scale(" + (1 - k * .55) + ")";
+    box.querySelector(".slot").style.opacity = 1 - k * .85;
+    box.querySelector(".beam").style.opacity = 1 - k * .7;
+    box.querySelector(".deep").style.opacity = k * .45;
+    box.querySelector(".wood").style.backgroundPosition = "center " + (-t * .5) + "px";
+    box.querySelector(".head").style.opacity = Math.max(0, 1 - t / (innerHeight * .35));
+    var m = Math.round(t / 40) / 10; $("#depth").textContent = m > 0 ? m.toFixed(1).replace(".", ",") + " m" : "";
+  }
+  $("#box").addEventListener("scroll", depth, { passive: true });
+  function leaveBox() {
+    if (!inBox) return; inBox = null;
+    $("#work").classList.remove("open");
+    $("#blackout").classList.add("on");
+    setTimeout(function () {
+      $("#box").classList.remove("open");
+      var stage = $("#stage"); stage.classList.remove("dive");
+      setTimeout(function () { $("#blackout").classList.remove("on"); }, 200);
+    }, 700);
+  }
+  $("#boxout").addEventListener("click", leaveBox);
+
+  function openWork(i) {
+    wi = (i + boxList.length) % boxList.length; var w = boxList[wi];
+    function big(n) { $("#wmain").innerHTML = '<img alt="' + wTitle(w) + '" src="' + imgSrc(n) + '">'; }
+    big(w.img[0]);
+    var med = w.medium ? (w.medium.tr || w.medium) : "";
+    var a = "<h3>" + wTitle(w) + "</h3><div class=\"meta\">" + [w.year, med, w.size].filter(Boolean).join("<br>") + "</div>";
+    if (w.img.length > 1) a += '<div class="th">' + w.img.map(function (n, k) { return '<button type="button" data-n="' + n + '"' + (k ? "" : ' class="on"') + '><img loading="lazy" alt="" src="' + imgSrc(n) + '"></button>'; }).join("") + "</div>";
+    a += '<div class="nav"><button type="button" data-w="-1">← Önceki</button><button type="button" data-w="1">Sonraki →</button><button type="button" data-w="0">Kutuya dön</button></div>';
+    $("#waside").innerHTML = a;
+    $("#waside").querySelectorAll(".th button").forEach(function (b) {
+      b.addEventListener("click", function () { $("#waside").querySelectorAll(".th button").forEach(function (x) { x.classList.remove("on"); }); b.classList.add("on"); big(b.dataset.n); });
+    });
+    $("#waside").querySelectorAll(".nav button").forEach(function (b) {
+      b.addEventListener("click", function () { var d = +b.dataset.w; if (!d) return closeWork(); openWork(wi + d); });
+    });
+    $("#work").classList.add("open");
+  }
+  function closeWork() {
+    $("#work").classList.remove("open");
+    var f = $("#boxcol").querySelector('figure[data-i="' + wi + '"]'); if (f) f.scrollIntoView({ block: "center" });
+  }
+  $("#wmain").addEventListener("click", function (e) { if (e.target === $("#wmain")) closeWork(); });
+  document.addEventListener("keydown", function (e) {
+    if ($("#work").classList.contains("open")) {
+      if (e.key === "Escape") closeWork(); else if (e.key === "ArrowRight") openWork(wi + 1); else if (e.key === "ArrowLeft") openWork(wi - 1);
+    } else if (inBox && e.key === "Escape") leaveBox();
+  });
 
   /* ---------- açılır katmanlar ---------- */
   function openV(v) { v.classList.add("open"); }
