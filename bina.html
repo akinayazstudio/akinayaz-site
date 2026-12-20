@@ -199,20 +199,28 @@ body.dark .spot .col{filter:brightness(.55)}
   function R(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
   var BACK = { label: "Geri dön", back: true };
   var SC = {
-    giris: { name: "Giriş", img: "assets/w/ic-giris.jpg", turn: { to: "sol", label: "Sola dön" },
-      hud: { left: [{ label: "Sanatçı beyanı", go: "sol", focus: 1 }, { label: "Biyografi", go: "sol", focus: 2 }], center: [{ label: "Hole geç", go: "hol", spot: 0 }] },
+    esik: { name: "Giriş", img: "assets/w/ic-esik.jpg", fx: .44,
+      hud: { right: [{ label: "Hole gir", go: "giris", spot: 2 }], bottom: [BACK] },
+      labels: [[0, "Sanatçı beyanı"], [1, "Biyografi", "alt"]],
       spots: [
-        { label: "Hole geç", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
+        { label: "Sanatçı beyanı", poly: R(758, 408, 912, 598), go: "sol", focus: 1 },
+        { label: "Biyografi", poly: R(918, 408, 1012, 558), go: "sol", focus: 2 },
+        { label: "Hole gir", poly: [[1130, 380], [1940, 330], [1940, 1350], [1130, 1250]], go: "giris" }
+      ] },
+    giris: { name: "Hol girişi", img: "assets/w/ic-giris.jpg", fx: .54,
+      hud: { center: [{ label: "İçeri yürü", go: "hol", spot: 0 }], bottom: [BACK] },
+      spots: [
+        { label: "İçeri yürü", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
         { label: "Lamba", poly: R(805, 265, 965, 372), light: true },
         { label: "Camın ardı", poly: R(110, 450, 570, 1085), go: "hol" }
       ] },
-    sol: { name: "Giriş · sol duvar", img: "assets/w/ic-sol.jpg", turn: { to: "giris", label: "Sağa dön" },
-      hud: { right: [{ label: "Hole geç", go: "hol", spot: 3 }], bottom: [BACK] },
+    sol: { name: "Giriş · çerçeveler", img: "assets/w/ic-sol.jpg", fx: .56,
+      hud: { right: [{ label: "Hole gir", go: "giris", spot: 3 }], bottom: [BACK] },
       spots: [
         { label: "Şalter", poly: R(800, 75, 1085, 300), light: true },
         { label: "Sanatçı beyanı", poly: R(1192, 408, 1348, 598), paper: "beyan" },
         { label: "Biyografi", poly: R(1368, 402, 1492, 568), paper: "bio" },
-        { label: "Hole geç", poly: [[1660, 150], [2400, 0], [2400, 1350], [1660, 1250]], go: "hol" },
+        { label: "Hole gir", poly: [[1660, 150], [2400, 0], [2400, 1350], [1660, 1250]], go: "giris" },
         { label: "Dışarı", poly: [[0, 0], [470, 0], [560, 1350], [0, 1350]], out: true }
       ] },
     hol: { name: "Hol", img: "assets/w/ic-hol2.jpg",
@@ -225,7 +233,7 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Koridor", poly: [[1105, 270], [1405, 270], [1405, 1350], [1105, 1350]], go: "koridor" },
         { label: "Posta kutuları", poly: [[1482, 395], [2400, 150], [2400, 565], [1482, 505]], go: "kutular" }
       ] },
-    sayac: { name: "Hol · sayaçlar", img: "assets/w/ic-sayac.jpg",
+    sayac: { name: "Hol · sayaçlar", img: "assets/w/ic-sayac.jpg", fx: .45,
       hud: { bottom: [BACK] },
       labels: [[0, "Sayaç delikleri · bak"], [1, "Bodrum kapısı · Arşiv"]],
       spots: [
@@ -235,7 +243,7 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Yönetim panosu", poly: R(2100, 300, 2400, 610), go: "dolap" },
         { label: "Girişe dön", poly: R(0, 0, 690, 1350), go: "giris" }
       ] },
-    dolap: { name: "Hol · yönetim panosu", img: "assets/w/ic-dolap.jpg",
+    dolap: { name: "Hol · yönetim panosu", img: "assets/w/ic-dolap.jpg", fx: .5,
       hud: { bottom: [BACK] },
       labels: [[0, "Apartman yönetimi · özgeçmiş"], [1, "Belge · eğitim"]],
       spots: [
@@ -314,7 +322,7 @@ body.dark .spot .col{filter:brightness(.55)}
   function pts(p) { return p.map(function (q) { return q[0] + "," + q[1]; }).join(" "); }
 
   function build(key) {
-    var sc = SC[key], svg = el("svg", { viewBox: "0 0 " + W + " " + H, preserveAspectRatio: "xMidYMid slice" });
+    var sc = SC[key], svg = el("svg", { viewBox: view($("#stage"), key).box, preserveAspectRatio: "none" });
     var defs = el("defs", {});
     var f = el("filter", { id: "gray", "color-interpolation-filters": "sRGB" });
     f.appendChild(el("feColorMatrix", { type: "saturate", values: "0" }));
@@ -359,9 +367,17 @@ body.dark .spot .col{filter:brightness(.55)}
 
   /* fotoğraftaki bir noktayı ekrandaki yerine çevir */
   /* animasyondan bağımsız: sahne kutusu + "slice" ölçeği ile hesapla, ekran dışına taşmasın */
+  /* dar ekranda fotoğraf sahnenin odak noktasına (fx) göre kırpılır */
+  function view(stage, key) {
+    var w = stage.clientWidth || innerWidth, h = stage.clientHeight || innerHeight, fx = SC[key].fx == null ? .5 : SC[key].fx, v = { k: 1, x0: 0, y0: 0 };
+    if (w / h < W / H) { v.k = h / H; var vis = w / v.k; v.x0 = Math.min(Math.max(fx * W - vis / 2, 0), W - vis); }
+    else { v.k = w / W; v.y0 = (H - h / v.k) / 2; }
+    v.box = v.x0 + " " + v.y0 + " " + (w / v.k) + " " + (h / v.k);
+    return v;
+  }
   function place(stage, x, y) {
-    var w = stage.clientWidth, h = stage.clientHeight, k = Math.max(w / W, h / H);
-    var px = (w - W * k) / 2 + x * k, py = (h - H * k) / 2 + y * k;
+    var w = stage.clientWidth, h = stage.clientHeight, v = view(stage, cur);
+    var px = (x - v.x0) * v.k, py = (y - v.y0) * v.k;
     return { x: Math.min(Math.max(px, 70), w - 70), y: Math.min(Math.max(py, 40), h - 40) };
   }
   function spotBox(poly) {
@@ -386,7 +402,10 @@ body.dark .spot .col{filter:brightness(.55)}
       stage.appendChild(t);
     });
   }
-  addEventListener("resize", function () { document.querySelectorAll("#stage .tag").forEach(function (t) { t._pos && t._pos(); }); });
+  addEventListener("resize", function () {
+    var st = $("#stage"), svg = st.querySelector("svg"); if (svg && cur) svg.setAttribute("viewBox", view(st, cur).box);
+    st.querySelectorAll(".tag").forEach(function (t) { t._pos && t._pos(); });
+  });
 
   function show(key, origin, push, focus) {
     var stage = $("#stage");
@@ -476,7 +495,7 @@ body.dark .spot .col{filter:brightness(.55)}
       : '<a href="' + b.href + '"><span class="n">' + b.n + "</span><span>" + b.label + "</span></a>";
   });
   bl += '<div class="sub">Binada</div>';
-  [["giris", "Giriş"], ["sol", "Giriş · sol duvar"], ["hol", "Hol"], ["sayac", "Hol · sayaçlar"], ["dolap", "Hol · yönetim panosu"], ["kutular", "Hol · posta kutuları"], ["koridor", "Koridor"]].forEach(function (s) {
+  [["esik", "Giriş"], ["sol", "Giriş · çerçeveler"], ["giris", "Hol girişi"], ["hol", "Hol"], ["sayac", "Hol · sayaçlar"], ["dolap", "Hol · yönetim panosu"], ["kutular", "Hol · posta kutuları"], ["koridor", "Koridor"]].forEach(function (s) {
     bl += '<button type="button" data-go="' + s[0] + '"><span class="n">→</span><span>' + s[1] + "</span></button>";
   });
   $("#blist").innerHTML = bl;
@@ -495,7 +514,7 @@ body.dark .spot .col{filter:brightness(.55)}
 
   /* ---------- dışarısı ---------- */
   function walk() { document.body.classList.add("walk"); }
-  function enter() { if (document.body.classList.contains("inside")) return; document.body.classList.add("inside"); hist = []; show("giris", null, false); }
+  function enter() { if (document.body.classList.contains("inside")) return; document.body.classList.add("inside"); hist = []; show("esik", null, false); }
   function goOut() { document.body.classList.remove("inside", "dark"); closeAll(); }
   $("#go").addEventListener("click", walk);
   $("#enter").addEventListener("click", enter);
