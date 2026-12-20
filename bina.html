@@ -71,6 +71,7 @@ body.dark .spot .col{filter:brightness(.55)}
 .tag:hover{background:rgba(0,0,0,.85)}
 .tag.below{transform:translate(-50%,12px);font-size:10px;letter-spacing:.12em;padding:6px 6px 5px}
 .tag.below::after{top:auto;bottom:100%}
+.tag.edge{transform:none}.tag.edge::after{display:none}.tag.edge-r{transform:translateX(-100%)}
 .tag.mute{background:rgba(0,0,0,.25);color:rgba(255,255,255,.5);cursor:default}
 .hud .left button{font-size:12px}
 @media (max-width:700px){.hud .left{top:auto;bottom:120px;transform:none;gap:16px}.hud .right{top:auto;bottom:120px;transform:none}.tag{font-size:9px;letter-spacing:.12em}.tag.below{font-size:8px;letter-spacing:.04em;padding:5px 3px 4px}}
@@ -212,8 +213,12 @@ body.dark .spot .col{filter:brightness(.55)}
       spots: [
         { label: "İçeri gir", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
         { label: "Lamba", poly: R(805, 265, 965, 372), light: true },
-        { label: "Camın ardı", poly: R(110, 450, 570, 1085), go: "hol" }
-      ] },
+        { label: "Delikler · son işler", poly: R(110, 500, 585, 745), go: "sayac", focus: 0 },
+        { label: "Arşiv", poly: R(712, 565, 838, 880), go: "sayac", focus: 1 },
+        { label: "Özgeçmiş", poly: R(885, 590, 1135, 690), go: "dolap", focus: 0 },
+        { label: "Çalışmalar", poly: R(1425, 570, 1565, 710), go: "kutular" }
+      ],
+      labels: [[2, "Delikler · son işler"], [3, "Arşiv"], [4, "Özgeçmiş"], [5, "Çalışmalar"]] },
     sol: { name: "Giriş", img: "assets/w/ic-sol.jpg", fx: .56,
       hud: { right: [{ label: "Hole gir", go: "giris", spot: 3 }], bottom: [BACK] },
       labels: [[1, "Sanatçı beyanı"], [2, "Biyografi", "alt"]],
@@ -379,7 +384,7 @@ body.dark .spot .col{filter:brightness(.55)}
   function place(stage, x, y) {
     var w = stage.clientWidth, h = stage.clientHeight, v = view(stage, cur);
     var px = (x - v.x0) * v.k, py = (y - v.y0) * v.k;
-    return { x: Math.min(Math.max(px, 70), w - 70), y: Math.min(Math.max(py, 40), h - 40) };
+    return { x: Math.min(Math.max(px, 70), w - 70), y: Math.min(Math.max(py, 40), h - 40), out: px < 20 ? -1 : px > w - 20 ? 1 : 0 };
   }
   function spotBox(poly) {
     var b = { cx: 0, top: 1e9, bot: -1e9 };
@@ -395,17 +400,29 @@ body.dark .spot .col{filter:brightness(.55)}
       var sp = sc.spots[L[0]], bx = spotBox(sp.poly), below = L[2] === "alt";
       var t = document.createElement("button"); t.type = "button"; t.className = "tag" + (below ? " below" : "") + (sp.mute ? " mute" : "");
       t.textContent = L[1]; t.dataset.i = L[0];
-      t._pos = function () { var p = place(stage, bx.cx, below ? bx.bot : bx.top); t.style.left = p.x + "px"; t.style.top = p.y + "px"; };
+      t._pos = function () { var p = place(stage, bx.cx, below ? bx.bot : bx.top); t.style.left = p.x + "px"; t.style.top = p.y + "px"; t._out = p.out; t.textContent = L[1]; t.classList.remove("edge", "edge-l", "edge-r"); };
       t._pos();
       t.addEventListener("click", function (e) { act(sp, e); });
       t.addEventListener("pointerenter", function () { groups[L[0]].classList.add("on"); });
       t.addEventListener("pointerleave", function () { groups[L[0]].classList.remove("on"); });
       stage.appendChild(t);
     });
+    edges(stage);
+  }
+  /* dar ekranda kadraj dışında kalan adlar kenarda alt alta, okla durur */
+  function edges(stage) {
+    var n = { "-1": 0, "1": 0 };
+    stage.querySelectorAll(".tag").forEach(function (t) {
+      if (!t._out) return;
+      var k = String(t._out), y = stage.clientHeight * .3 + n[k]++ * 46;
+      t.classList.add("edge", t._out < 0 ? "edge-l" : "edge-r");
+      t.textContent = t._out < 0 ? "← " + t.textContent : t.textContent + " →";
+      t.style.top = y + "px"; t.style.left = t._out < 0 ? "14px" : (stage.clientWidth - 14) + "px";
+    });
   }
   addEventListener("resize", function () {
     var st = $("#stage"), svg = st.querySelector("svg"); if (svg && cur) svg.setAttribute("viewBox", view(st, cur).box);
-    st.querySelectorAll(".tag").forEach(function (t) { t._pos && t._pos(); });
+    st.querySelectorAll(".tag").forEach(function (t) { t._pos && t._pos(); }); edges(st);
   });
 
   function show(key, origin, push, focus) {
@@ -440,6 +457,7 @@ body.dark .spot .col{filter:brightness(.55)}
     var poly = SC[key].spots[i].poly, cx = 0, top = 1e9;
     poly.forEach(function (q) { cx += q[0] / poly.length; top = Math.min(top, q[1]); });
     var pt = place(stage, cx, top);
+    if ((SC[key].labels || []).some(function (L) { return L[0] === i; })) return;
     var l = document.createElement("div"); l.className = "pin"; l.textContent = SC[key].spots[i].label;
     l.style.left = pt.x + "px"; l.style.top = pt.y + "px"; stage.appendChild(l);
     var off = function () { g.classList.remove("pinned"); l.remove(); };
