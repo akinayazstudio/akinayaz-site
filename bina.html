@@ -208,14 +208,15 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Hole gir", poly: [[1130, 380], [1940, 330], [1940, 1350], [1130, 1250]], go: "giris" }
       ] },
     giris: { name: "Hol girişi", img: "assets/w/ic-giris.jpg", fx: .54,
-      hud: { center: [{ label: "İçeri yürü", go: "hol", spot: 0 }], bottom: [BACK] },
+      hud: { center: [{ label: "İçeri gir", go: "hol", spot: 0 }], bottom: [BACK] },
       spots: [
-        { label: "İçeri yürü", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
+        { label: "İçeri gir", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
         { label: "Lamba", poly: R(805, 265, 965, 372), light: true },
         { label: "Camın ardı", poly: R(110, 450, 570, 1085), go: "hol" }
       ] },
-    sol: { name: "Giriş · çerçeveler", img: "assets/w/ic-sol.jpg", fx: .56,
+    sol: { name: "Giriş", img: "assets/w/ic-sol.jpg", fx: .56,
       hud: { right: [{ label: "Hole gir", go: "giris", spot: 3 }], bottom: [BACK] },
+      labels: [[1, "Sanatçı beyanı"], [2, "Biyografi", "alt"]],
       spots: [
         { label: "Şalter", poly: R(800, 75, 1085, 300), light: true },
         { label: "Sanatçı beyanı", poly: R(1192, 408, 1348, 598), paper: "beyan" },
@@ -495,7 +496,7 @@ body.dark .spot .col{filter:brightness(.55)}
       : '<a href="' + b.href + '"><span class="n">' + b.n + "</span><span>" + b.label + "</span></a>";
   });
   bl += '<div class="sub">Binada</div>';
-  [["esik", "Giriş"], ["sol", "Giriş · çerçeveler"], ["giris", "Hol girişi"], ["hol", "Hol"], ["sayac", "Hol · sayaçlar"], ["dolap", "Hol · yönetim panosu"], ["kutular", "Hol · posta kutuları"], ["koridor", "Koridor"]].forEach(function (s) {
+  [["sol", "Giriş"], ["giris", "Hol girişi"], ["hol", "Hol"], ["sayac", "Hol · sayaçlar"], ["dolap", "Hol · yönetim panosu"], ["kutular", "Hol · posta kutuları"], ["koridor", "Koridor"]].forEach(function (s) {
     bl += '<button type="button" data-go="' + s[0] + '"><span class="n">→</span><span>' + s[1] + "</span></button>";
   });
   $("#blist").innerHTML = bl;
@@ -514,7 +515,7 @@ body.dark .spot .col{filter:brightness(.55)}
 
   /* ---------- dışarısı ---------- */
   function walk() { document.body.classList.add("walk"); }
-  function enter() { if (document.body.classList.contains("inside")) return; document.body.classList.add("inside"); hist = []; show("esik", null, false); }
+  function enter() { if (document.body.classList.contains("inside")) return; document.body.classList.add("inside"); hist = []; show("sol", null, false); }
   function goOut() { document.body.classList.remove("inside", "dark"); closeAll(); }
   $("#go").addEventListener("click", walk);
   $("#enter").addEventListener("click", enter);
