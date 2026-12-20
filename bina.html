@@ -69,6 +69,8 @@ body.dark .spot .col{filter:brightness(.55)}
 .hud .right{position:absolute;right:clamp(20px,4vw,64px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-end;gap:22px}
 .hud .bottom{position:absolute;left:50%;bottom:76px;transform:translateX(-50%)}
 .hud .right button,.hud .bottom button{font-size:12px}
+.hud>div{z-index:1}
+.hud .right button{color:#fff;background:rgba(0,0,0,.5);padding:11px 12px 9px calc(12px + .3em);border-bottom-color:#fff}
 .tag{position:absolute;z-index:3;transform:translate(-50%,calc(-100% - 12px));font:300 11px/1 "Inter",sans-serif;letter-spacing:.2em;text-transform:uppercase;
   color:#fff;padding:7px 9px 6px;background:rgba(0,0,0,.55);white-space:nowrap;cursor:pointer;transition:background .3s}
 .tag::after{content:"";position:absolute;left:50%;top:100%;width:1px;height:10px;background:rgba(255,255,255,.65)}
@@ -213,8 +215,8 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Hole gir", poly: [[1130, 380], [1940, 330], [1940, 1350], [1130, 1250]], go: "giris" }
       ] },
     giris: { name: "Hol girişi", img: "assets/w/ic-giris.jpg", fx: .54,
-      hud: { center: [{ label: "Çalışmalar", go: "kutular", spot: 5 }, { label: "Özgeçmiş", go: "dolap", spot: 4, focus: 0 }, { label: "Arşiv", href: SITE + "arsiv", spot: 3 }, { label: "Son işler", go: "sayac", spot: 2, focus: 0 }],
-        below: [{ label: "İçeri gir", go: "hol", spot: 0 }], bottom: [BACK] },
+      hud: { center: [{ label: "Son işler", go: "sayac", spot: 2, focus: 0 }, { label: "Arşiv", href: SITE + "arsiv", spot: 3 }, { label: "Özgeçmiş", go: "dolap", spot: 4, focus: 0 }, { label: "Çalışmalar", go: "kutular", spot: 5 }],
+        bottom: [BACK] },
       spots: [
         { label: "İçeri gir", poly: [[1110, 400], [1540, 400], [1540, 1350], [1110, 1350]], go: "hol" },
         { label: "Lamba", poly: R(805, 265, 965, 372), light: true },
@@ -243,13 +245,13 @@ body.dark .spot .col{filter:brightness(.55)}
         { label: "Koridor", poly: [[1105, 270], [1405, 270], [1405, 1350], [1105, 1350]], go: "koridor" },
         { label: "Posta kutuları", poly: [[1482, 395], [2400, 150], [2400, 565], [1482, 505]], go: "kutular" }
       ] },
-    sayac: { name: "Hol · sayaçlar", img: "assets/w/ic-sayac.jpg", fx: .5,
+    sayac: { name: "Hol · sayaçlar", img: "assets/w/ic-sayac.jpg?v=2", fx: .5,
       hud: { bottom: [BACK] },
       labels: [[0, "Deliklerden bak · son işler"]],
       spots: [
         { label: "Deliklerden bak · son işler", poly: R(360, 440, 2200, 935), peep: true }
       ] },
-    dolap: { name: "Hol · yönetim panosu", img: "assets/w/ic-dolap.jpg", fx: .5,
+    dolap: { name: "Hol · yönetim panosu", img: "assets/w/ic-dolap.jpg?v=2", fx: .5,
       hud: { bottom: [BACK] },
       labels: [[0, "Apartman yönetimi · özgeçmiş"], [1, "Belge · eğitim"]],
       spots: [
